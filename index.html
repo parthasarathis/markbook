@@ -797,6 +797,7 @@ const homePanel=document.createElement('div')
 homePanel.id='homePanel'
 document.body.append(homePanel)
 const classData={"n": 66, "means": [42.515151515151516, 39.92424242424242, 38.303030303030305, 39.71212121212121, 79.3439393939394], "co": [{"name": "CO1", "goal": 70.0, "inside": 0.5, "outside": 0.6363636363636364, "score": 0.5818181818181818}, {"name": "CO2", "goal": 70.0, "inside": 0.5, "outside": 0.9393939393939394, "score": 0.7636363636363637}, {"name": "CO3", "goal": 70.0, "inside": 0.9696969696969697, "outside": 0.9393939393939394, "score": 0.9515151515151515}, {"name": "CO4", "goal": 70.0, "inside": 0.5757575757575758, "outside": 0.6363636363636364, "score": 0.6121212121212121}, {"name": "CO5", "goal": 70.0, "inside": 0.3333333333333333, "outside": 0.9393939393939394, "score": 0.6969696969696969}, {"name": "CO6", "goal": 70.0, "inside": 0.9696969696969697, "outside": 0.9393939393939394, "score": 0.9515151515151515}], "po": [2.278787878787879, 2.278787878787879, 2.278787878787879, 2.376363636363637, 2.6, 2.8545454545454545, 0, 0, 0, 2.8545454545454545, 2.8545454545454545, 2.6, 2.278787878787879, 2.278787878787879]}
+const publicDownload='<a class="openBook" style="display:inline-flex;justify-content:center;text-decoration:none" href="./22MT420-Class-Report.pdf" download="22MT420-Class-Report.pdf">↓ Download PDF</a>'
 function startDemo(dest=0){
  home()
  const target=$('classResults')
@@ -804,7 +805,7 @@ function startDemo(dest=0){
  const figures=classData,marks=figures.means,cs=figures.co,po=figures.po
  const rows=['CAT 1','Assignment 1','CAT 2','Assignment 2','Terminal examination']
  const pct=x=>(x*100).toFixed(2)+'%'
- target.innerHTML='<h2>22MT420 · Class results</h2><p>2024 batch · 66 students · Original workbook averages and attainment only.</p><article id="averages"><h2>Assessment averages</h2>'+rows.map((name,i)=>{
+ target.innerHTML='<div class="line"><h2>22MT420 · Class results</h2>'+publicDownload+'</div><p>2024 batch · 66 students · 13 pages with 18 class-level charts and proposed corrective actions. No individual records.</p><article id="averages"><h2>Assessment averages</h2>'+rows.map((name,i)=>{
   const m=[60,40,60,40,100][i]
   return '<div style="margin:17px 0"><div class="line" style="margin-bottom:6px"><b>'+name+'</b><strong>'+marks[i].toFixed(2)+' / '+m+'</strong></div><div style="height:9px;background:#e6eef0;border-radius:6px"><div style="border-radius:6px;background:#007869;height:100%;width:'+100*marks[i]/m+'%"></div></div></div>'
  }).join('')+'</article><article id="coResults"><h2>Course attainment</h2><p>Internal attainment contributes 40% and terminal attainment contributes 60%. Three of six outcomes reached the 70% target.</p>'+grid(['CO','Internal','Terminal','Total','Target','Status'],cs.map(c=>[c.name,pct(c.inside),pct(c.outside),pct(c.score),c.goal+'%',c.score*100>=c.goal?'<strong>Met</strong>':'<b class="bad">Below</b>']))+'</article><article id="poResults"><h2>PO and PSO attainment</h2><p>Normalised scores out of 3. Unmapped outcomes receive zero.</p><div style="overflow:auto"><div id="programPlot" style="min-width:690px;height:320px"></div></div></article><button class="on" onclick="home()">Back to home</button>'
@@ -832,7 +833,7 @@ function home(){
  <div class="figures"><span><b>66</b>Students</span><span><b>6</b>Course outcomes</span><span><b>${met} / 6</b>Targets met</span></div>
  <div class="line"><strong>CO attainment</strong><small>– – &nbsp; 70% target</small></div>
  <div class="sampleGraph">${r.co.map(c=>'<div class="sampleCol"><div style="height:'+c.score*100+'%;background:'+(c.score>=.7?'#007766':'#bccfd6')+'"><b>'+(c.score*100).toFixed(2)+'%</b></div><span>'+c.name+'</span></div>').join('')}</div>
- <button class="demoLink" onclick="startDemo()">View class results &nbsp; →</button></div></div>
+ <div class="tools"><button class="demoLink" style="flex:1;min-width:145px" onclick="startDemo()">View class results →</button>${publicDownload}</div></div></div>
  <div class="explore" id="classResults"><h2>Explore the 2024 batch</h2><p>View aggregate results from the original workbook. Individual records stay private.</p>
  <div class="shortcuts">${[[1,'01','Class averages','Compare CAT, assignment and terminal marks.'],[2,'02','CO attainment','Review internal and external attainment.'],[3,'03','PO and PSO scores','Explore weighted outcomes on a 3-point scale.']].map(([n,id,t,sub])=>'<button onclick="startDemo('+n+')"><span>'+id+' &nbsp; / &nbsp; 22MT420</span><b>'+t+' ↗</b><small>'+sub+'</small></button>').join('')}</div></div>`
  window.scrollTo(0,0)
