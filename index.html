@@ -4,6 +4,9 @@
 body{background:#f2f5f8;font:14px "Segoe UI",sans-serif;padding-left:204px;color:#142f45}header{padding:16px 3%;background:white;color:#12354c;border-bottom:1px solid #dde5eb}header b{font-size:17px}header small{color:#167367}nav{position:fixed;inset:0 auto 0 0;width:204px;background:#102e43;color:white;padding:22px 12px;display:block;overflow:auto;z-index:8}nav b{display:block;font-size:21px;padding:0 12px 25px;color:#70dfc8}nav button{background:transparent;color:#d9e7ee;width:100%;text-align:left;padding:10px 13px;margin:2px 0;font-weight:500}nav small{display:block;padding:14px 13px 6px;color:#95b4c7;font-size:10px;letter-spacing:1.5px}main{width:94%;margin:24px auto}h1{font-size:28px}h2{margin:18px 0 12px}button{font-size:13px}button:disabled{opacity:.45;cursor:default}article,.tile{background:white;border:1px solid #dde6ec;border-radius:14px;padding:18px;min-width:0}.metrics,.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.panels{grid-template-columns:repeat(2,minmax(0,1fr))}.tile b{display:block;font-size:27px;margin-top:7px}.tile{border-top:3px solid #158876}.tile small{font-weight:600}.plot{height:270px}article h2{font-size:16px;margin:0}article button{margin:4px}article p{margin:7px 0 14px}.alert{padding:12px 16px;background:#fff3de;color:#81400b;border-radius:9px}#live .strip{flex-wrap:wrap}td:first-child{max-width:230px;white-space:normal;min-width:75px}th:first-child{left:0;z-index:3}input:focus{background:#ecfff8}#toast{position:fixed;bottom:20px;right:20px;max-width:420px;padding:16px;background:#14394c;color:white;z-index:30;border-radius:10px}#toast:empty{display:none}.bad{color:#b44318}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#pick{max-width:240px}#preview{margin-top:16px}#preview .box{max-height:40vh}#preview button{margin:12px 5px}#filter{margin:8px 0}#batchLink{display:none}
 @media(max-width:1020px){body{padding:0}nav{position:static;width:100%;display:flex;flex-wrap:nowrap;padding:6px;gap:2px}nav button{white-space:nowrap;width:auto}nav b,nav small{display:none}.metrics{grid-template-columns:1fr 1fr}}
 @media(max-width:740px){.panels{grid-template-columns:1fr}.tile{padding:12px}.tile b{font-size:22px}header{gap:6px}td:first-child{max-width:135px}main{width:96%}}
+#homePanel{display:none}.landing #homePanel{display:block;max-width:1260px;margin:auto;padding:0 5% 54px}.landing{padding:0;background:#f7f9f7;color:#123448}.landing>header,.landing>main,.landing>nav{display:none}
+.introNav,.wordmark,.introGrid,.figures{display:flex;align-items:center;justify-content:space-between}.introNav{padding:22px 0;border-bottom:1px solid #d8e3df}.wordmark{font-size:24px;letter-spacing:-1px;font-weight:750;gap:10px}.introGrid{gap:6%;padding:6% 0 5%}.pitch{flex:1}.overline,.shortcuts span{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#047361}.pitch h1{font-size:clamp(48px,5.3vw,78px);letter-spacing:-.056em;line-height:1.04;margin:23px 0}.pitch em{font-style:normal;color:#007869}.pitch p,.explore p{font-size:17px;max-width:465px}.pitch .tools{margin:27px 0 17px}.pitch button{padding:14px 17px;font-size:15px}.example{width:46%;background:white;box-shadow:0 16px 50px #103e4510;border:1px solid #d7e6e2;border-radius:20px;padding:3%}.example h2{font-size:21px;letter-spacing:-.5px}.exampleTag{background:#e6f3ea;border-radius:30px;color:#10664f;font-size:12px;padding:6px 10px}.figures{border-block:1px solid #e4ece9;padding:16px 0;margin:20px 0;color:#557383;font-size:12px}.figures b{display:block;font-size:23px;color:#123448}.sampleGraph{height:130px;display:flex;gap:4%;margin:29px 0 40px;position:relative;border-bottom:1px solid #cededb}.sampleGraph:after{content:'';position:absolute;top:30%;width:100%;border-top:1px dashed #bc7621}.sampleCol{flex:1;display:flex;align-items:end;position:relative;justify-content:center}.sampleCol div{width:74%;border-radius:5px 5px 0 0;position:relative}.sampleCol b,.sampleCol span{position:absolute;left:50%;transform:translateX(-50%);font-size:12px}.sampleCol b{top:-19px;background:white;z-index:1}.sampleCol span{bottom:-22px}.demoLink{width:100%;background:#13374b;color:white;padding:12px}.explore h2{font-size:25px;margin-bottom:6px}.explore p{margin-top:0;max-width:none;font-size:15px}.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.shortcuts button{text-align:left;padding:23px;border-radius:14px}.shortcuts b{display:block;font-size:18px;margin:10px 0}.shortcuts small{font-weight:400}
+@media(max-width:860px){.introGrid{display:block}.example{margin:30px 0 0;width:100%;padding:22px}.shortcuts{grid-template-columns:1fr}.introNav{flex-wrap:wrap;gap:15px}.pitch h1{font-size:clamp(40px,10vw,64px)}.pitch button{font-size:14px}.sampleCol b,.sampleCol span{font-size:10px}.figures{gap:8px}.introNav .tools{flex-wrap:wrap}.introNav .openBook{padding:9px}}
 
 .openBook{background:#00786a;color:white;display:inline-flex;padding:12px 20px;border-radius:8px;cursor:pointer}.openBook input{position:absolute;opacity:0;width:1px;height:1px}header .openBook{padding:9px 12px}article{margin:12px 0}hr{border:0;border-top:1px solid #dbe4eb;margin:24px 0}
 </style>
@@ -585,7 +588,7 @@ function standardPattern(){
  save();render();notify('Both question patterns added. Review the six outcomes and set your PO mappings.')
 }
 function updateHeading(){
- course=String(val('1.B3')||'Course')
+ course=(isDemo?'DEMO-':'')+String(val('1.B3')||'Course')
  $('title').textContent=val('1.B3')?course+(val('1.B2')?' / '+val('1.B2')+' batch':''):'Markbook · New course'
 }
 function entryTools(){
@@ -601,7 +604,7 @@ function xml(z,path){
  return doc
 }
 const els=(x,k)=>Array.from(x.getElementsByTagNameNS('*',k))
-async function readBook(f,blank=false,stored=null,setup=null){
+async function readBook(f,blank=false,stored=null,setup=null,demoMode=false){
  if(opening||!f||dirty&&!confirm('Discard unsaved edits and open this workbook?'))return
  opening=true
  try{
@@ -646,15 +649,19 @@ async function readBook(f,blank=false,stored=null,setup=null){
   if(/^[23]\.([EFGHIJKLMNOPQRSTVWXYZ]|AA)\d+$/.test(k)&&parseInt(k.match(/\d+$/)[0])>=28&&(!Number.isFinite(v)||v<0))throw Error('Invalid mark at '+k)
   if(/^4\.L/.test(k)&&(!Number.isFinite(v)||v<0||v>100))throw Error('Invalid terminal mark at '+k)
  }
+ isDemo=demoMode
+ document.body.classList.remove('landing')
+ if(!isDemo&&location.hash)history.replaceState(null,'',location.pathname+location.search)
  recordId=stored?.id||'';revision=stored?.rev||'';sourceBytes=stored?.source||(blank?'':encodeBytes(bytes))
  archive=z;locations=paths;replaceData(setup||input);last=JSON.stringify(d);course=String(input['1.B3']||'Course');selected=students()[0]??0;undoStack=[];redoStack=[];dirty=0;opened=true
- document.querySelector('header').innerHTML='<b id="title"></b><small id="saved">Private session</small><button class="on" onclick="listCourses()">Courses &amp; batches</button><button onclick="welcome()">New course</button>'+openButton+'<button onclick="nbaReport()">Full PDF</button><button onclick="download()">Download Excel</button>'
+ document.querySelector('header').innerHTML='<button onclick="home()">Home</button><b id="title"></b><small id="saved">Private session</small><button class="on" onclick="listCourses()">Courses &amp; batches</button><button onclick="welcome()">New course</button>'+openButton+'<button onclick="nbaReport()">Full PDF</button><button onclick="download()">Download Excel</button>'
  const screen=stored?.screen
  exam=screen?.exam===3?3:2
  if(students().includes(screen?.selected))selected=screen.selected
  opening=false
- go(screen&&[0,1,2,3,4,5,6,7,8,9,12,14,15,16,17,18].includes(screen.page)?screen.page:stored?8:blank?0:8)
- if(stored){statusMessage('✓ Restored from browser');rememberScreen()}
+ go(isDemo?8:screen&&[0,1,2,3,4,5,6,7,8,9,12,14,15,16,17,18].includes(screen.page)?screen.page:stored?8:blank?0:8)
+ if(isDemo)statusMessage("Demo · changes are temporary")
+ else if(stored){statusMessage('✓ Restored from browser');rememberScreen()}
  else if(setup||!blank)persist()
  else{try{localStorage.setItem(storeRoot+'probe','1');localStorage.removeItem(storeRoot+'probe');statusMessage('Autosave ready')}catch{statusMessage('Storage unavailable · download Excel',true)}}
  }catch(e){opening=false;notify(e.message);if($('status'))$('status').textContent=e.message}
@@ -714,6 +721,7 @@ function rememberScreen(){
  try{localStorage.setItem(recent,JSON.stringify({id:recordId,page,exam,selected}))}catch{}
 }
 function persist(){
+ if(isDemo){dirty=0;statusMessage("Demo · changes are temporary");return}
  try{
   const current=readRecord(recordId)
   const conflict=revision&&(current?.rev!==revision)
@@ -749,6 +757,7 @@ function listCourses(){
  if(!pickerPanel.open)pickerPanel.showModal()
 }
 function copySetup(){
+ if(!opened||isDemo||document.body.classList.contains("landing"))return notify("Open your saved course before copying its setup.")
  const batch=prompt('Year of joining or batch name')
  if(!batch?.trim())return
  const setup={}
@@ -774,14 +783,85 @@ function removeDraft(id){
  localStorage.removeItem(recordPrefix+id)
  if(id===recordId){localStorage.removeItem(recent);recordId='';revision='';dirty=0;pickerPanel.close();welcome()}else listCourses()
 }
-function startSession(){
+function startSession(force=false){
+ if(!force&&location.hash==="#home")return home()
  let screen
  try{screen=JSON.parse(localStorage.getItem(recent))}
  catch{}
  if(screen?.id)return switchDraft(screen.id,screen)
- welcome()
+ home()
 }
-startSession()
+
+let isDemo=false
+const homePanel=document.createElement('div')
+homePanel.id='homePanel'
+document.body.append(homePanel)
+function demoData(){
+ const x={'1.B2':'2024','1.B3':'22MT420','1.B4':'Microcontroller Based System Design','1.B6':'IV','1.B7':'Demo faculty','2.B3':'Demo faculty','3.B3':'Demo faculty','2.B4':'2026-02-16','3.B4':'2026-04-08'}
+ let seed=420
+ const random=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let j=0;j<6;j++){
+  x['1.D'+(j+3)]=j%3===0?'A':'B';x['1.E'+(j+3)]=70
+  for(let k of [0,1,2,3,4,12,13])x['1.'+col(k+7)+(j+3)]=['S','M','L','-'][(j+k*2)%4]
+ }
+ x['1.B5']=6
+ for(const e of [2,3]){
+  for(let i of [...seq(13),16]){
+   const a=i<16,co=i<4?1:i===4||i>=7&&i<11?2:3
+   const row=[a?(i<7?'A'+(i+1):'B'+(i-6)):'B1','CO'+(co+3*(e-2)),i===16?40:i<4?3:i<7?6:i<11?9:12,i>=7&&i<13?'CHOICE':'COMPULSORY']
+   row.forEach((v,k)=>x[e+'.'+(a?'EFGH':'KLMN')[k]+(a?i+3:3)]=v)
+  }
+ }
+ for(let i=0;i<66;i++){
+  const id=String(i+1).padStart(3,'0'),r=i+28,ability=.51+random()*.48
+  x['1.B'+(14+i)]='DEMO'+id;x['1.C'+(14+i)]='Sample student '+id
+  const score=(m,adj=0)=>Math.max(0,Math.min(m,Math.round(m*(ability+adj+.34*(random()-.5)))))
+  for(let e of [2,3]){
+   x[e+'.D'+r]='Attended'
+   ;[3,3,3,3,6,6,6].forEach((m,j)=>x[e+'.'+col(j+4)+r]=score(m,(e===3?-.045:.03)+(j===4?-.12:0)))
+   for(let k of [11,13,15]){
+    const a=random()>.5?1:0
+    for(let j=0;j<2;j++)x[e+'.'+col(k+j)+r]=a===j?score(k===15?12:9,.04):0
+   }
+   x[e+'.V'+r]=score(40,.17)
+  }
+  x['4.L'+r]=score(100,.09)
+ }
+ return x
+}
+async function startDemo(dest=8){
+ await readBook(new File([decodeBytes(blankWorkbook)],'Demo.xlsx'),true,null,demoData(),true)
+ if(isDemo&&page!==dest)go(dest)
+}
+function home(){
+ if(dirty&&!confirm('These edits could not be saved. Leave without downloading Excel?'))return
+ plots.forEach(p=>p.dispose());plots=[]
+ const backup={...d};replaceData(demoData());const r=attainment();replaceData(backup)
+ let resume=false
+ try{const lastView=JSON.parse(localStorage.getItem(recent));resume=!!(lastView&&readRecord(lastView.id))}catch{}
+ const met=r.co.filter(c=>100*c.score>=c.goal).length
+ document.body.classList.add('landing')
+ homePanel.innerHTML=`
+ <div class="introNav"><div class="wordmark"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#007665"/><path d="M9 25V16m9 9V9m9 16V13" stroke="#fcfffa" stroke-width="4" stroke-linecap="round"/></svg> Markbook</div>
+ <div class="tools"><button onclick="listCourses()">Saved courses</button>${openButton}</div></div>
+ <div class="introGrid"><div class="pitch"><div class="overline">COURSE ASSESSMENT &nbsp; / &nbsp; OBE</div>
+ <h1>From marks to<br><em>attainment.</em></h1>
+ <p>Enter student marks, track course and programme outcomes, and download Excel workbooks and NBA reports.</p>
+ <div class="tools">${resume?'<button class="on" onclick="startSession(true)">Continue last course →</button>':''}<button class="${resume?'':'on'}" onclick="welcome()">Start a new course</button><button onclick="startDemo()">Explore 22MT420 →</button></div>
+ <small>Course drafts save in this browser. Demo changes are temporary.</small></div>
+ <div class="example"><div class="line"><span class="overline">22MT420 &nbsp; / &nbsp; 2024 BATCH</span><span class="exampleTag">Sample data</span></div>
+ <h2>Microcontroller Based System Design</h2>
+ <div class="figures"><span><b>66</b>Students</span><span><b>6</b>Course outcomes</span><span><b>${met} / 6</b>Targets met</span></div>
+ <div class="line"><strong>CO attainment</strong><small>– – &nbsp; 70% target</small></div>
+ <div class="sampleGraph">${r.co.map(c=>'<div class="sampleCol"><div style="height:'+c.score*100+'%;background:'+(c.score>=.7?'#007766':'#bccfd6')+'"><b>'+Math.round(c.score*100)+'%</b></div><span>'+c.name+'</span></div>').join('')}</div>
+ <button class="demoLink" onclick="startDemo()">Open interactive dashboard &nbsp; →</button></div></div>
+ <div class="explore"><h2>Try the sample course</h2><p>Explore fictional student records without changing your own courses.</p>
+ <div class="shortcuts">${[[3,'01','Enter marks','Edit question scores and see live totals.'],[16,'02','Review attainment','Compare both CATs and terminal results.'],[12,'03','Download reports','Preview the PDF and Excel workflow.']].map(([n,id,t,sub])=>'<button onclick="startDemo('+n+')"><span>'+id+' &nbsp; / &nbsp; 22MT420</span><b>'+t+' ↗</b><small>'+sub+'</small></button>').join('')}</div></div>`
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',()=>{if(location.hash==='#demo')startDemo();else home()})
+if(location.hash==='#demo')startDemo()
+else startSession()
 
 function reportsPage(){
  view.innerHTML+='<article><h2>Complete assessment record</h2><p>Includes the selected student, all charts, analysis registers and corrective action pages. Keep reports private.</p>'+picker()+'<button class="on" onclick="nbaReport()">Full NBA PDF</button><button onclick="sectionPDF(null)">All analyses PDF</button></article><article><h2>Individual analyses</h2>'+analysisNames.map((n,i)=>'<button onclick="sectionPDF('+i+')">'+n+' PDF</button>').join('')+'</article>'

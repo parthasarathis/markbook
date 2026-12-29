@@ -26,3 +26,6 @@ The app includes a blank workbook in blank.js, reads optional files in the curre
 
 ## Components
 ECharts 5.6.0 and pdf-lib 1.17.1 are bundled in charts.js. fflate 0.8.2 reads and writes the workbook package. License files are included.
+
+## Landing page and sample course
+Open #home to see the welcome page or #demo to explore 22MT420 with 66 simulated students. Demo changes are temporary. Returning users resume their last saved course by default. Select Home to return to the welcome page.
