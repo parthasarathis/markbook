@@ -13,10 +13,16 @@ Use a dedicated repository. Push the main branch of this repository or upload th
 2. Type or paste registration numbers and names under Students. Configure both tabs of Question pattern, then enter CAT 1, CAT 2, assignment and terminal marks. Record zero for unused alternatives. Review incomplete fields before generating a final report.
 3. Select Download Excel to keep a copy of the five-sheet workbook with formulas and charts. Draft downloads are supported. Reopen a saved workbook using Resume from Excel. No Excel file is required to start.
 4. Open Reports for the full PDF or use an individual analysis page. Reports contain confidential information.
-5. Save before closing or refreshing. Up to 75 students and 8 outcomes are supported. To resume, use the original COURSE_DATA, CAT_1, CAT_2, T & CONS and CO_ATT layout.
+5. Check for Saved in browser before closing. Up to 75 students and 8 outcomes are supported. To resume, use the original COURSE_DATA, CAT_1, CAT_2, T & CONS and CO_ATT layout.
+
+## Autosave and course management
+- Each valid edit saves immediately. Reopen the same address or local HTML file in the same browser profile to resume the most recent saved course and screen.
+- Courses & batches lists saved records and allows searches by code, course name, batch and semester. New course starts blank. New batch copies the current setup and question pattern without any students, attendance, dates or marks. Each record has its own ID. Importing Excel creates a separate record.
+- If another tab changed the same course, the next edit saves a separate copy. Deletion requires confirmation. Export a backup before deleting.
+- Use a dedicated browser profile and a trusted, dedicated site origin. Anyone using this profile and scripts on the same origin can access stored data. Clearing browser data, private browsing, moving a local HTML file or changing the site address may remove access. Browser storage for local files varies. Save Excel backups regularly. If storage is blocked or full, export before closing.
 
 ## Privacy and limits
-The app includes a blank workbook in blank.js, reads optional files in the current tab, performs the supported calculations locally and generates downloads in memory. No student data is embedded. Hosting providers can log ordinary requests for site assets. There is no shared grade book, autosave, central authentication or cross-user editing. Use only trusted workbooks. Adapted templates and arbitrary Excel formula changes are not supported. The PDF uses Latin fonts.
+The app includes a blank workbook in blank.js, reads optional files in the current tab, performs the supported calculations locally and generates downloads in memory. Changes and any imported workbook are stored in this browser profile on this device. No student data is embedded. Hosting providers can log ordinary requests for site assets. There is no shared grade book, central authentication or cross-user editing. Use only trusted workbooks. Adapted templates and arbitrary Excel formula changes are not supported. The PDF uses Latin fonts.
 
 ## Components
 ECharts 5.6.0 and pdf-lib 1.17.1 are bundled in charts.js. fflate 0.8.2 reads and writes the workbook package. License files are included.

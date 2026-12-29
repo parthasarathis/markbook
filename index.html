@@ -7,7 +7,7 @@ body{background:#f2f5f8;font:14px "Segoe UI",sans-serif;padding-left:204px;color
 
 .openBook{background:#00786a;color:white;display:inline-flex;padding:12px 20px;border-radius:8px;cursor:pointer}.openBook input{position:absolute;opacity:0;width:1px;height:1px}header .openBook{padding:9px 12px}article{margin:12px 0}hr{border:0;border-top:1px solid #dbe4eb;margin:24px 0}
 </style>
-<header></header><nav></nav><main><div id="view"></div><footer>Private browser session · Save an Excel copy before closing.</footer></main>
+<header></header><nav></nav><main><div id="view"></div><footer>Autosave stays in this browser profile. Download Excel for backup or another device.</footer></main>
 <style>
 #live{margin:12px 0 18px;background:white;border:1px solid #dae4ea;border-radius:12px;padding:14px}
 #live .line{margin:0 0 8px}
@@ -589,8 +589,9 @@ function updateHeading(){
  $('title').textContent=val('1.B3')?course+(val('1.B2')?' / '+val('1.B2')+' batch':''):'Markbook · New course'
 }
 function entryTools(){
+ rememberScreen()
  updateHeading()
- if(page===0)view.querySelector('section').insertAdjacentHTML('beforebegin','<article><h2>Enter your course details</h2><p>Start here without an Excel file. Add students, set both question patterns and enter CAT and term marks. Download Excel at any time to keep your work.</p><button class="on" onclick="standardPattern()">Use 6-CO pattern</button><small> Two 60-mark tests with 40-mark assignments · 70% target · editable</small></article>')
+ if(page===0)view.querySelector('section').insertAdjacentHTML('beforebegin','<article><h2>Enter your course details</h2><p>Start here without an Excel file. Add students, set both question patterns and enter CAT and term marks. Changes save automatically in this browser. Use Courses &amp; batches to switch or copy a setup.</p><button class="on" onclick="standardPattern()">Use 6-CO pattern</button><small> Two 60-mark tests with 40-mark assignments · 70% target · editable</small></article>')
  if(page===2)view.querySelector('section').insertAdjacentHTML('afterend','<p>Configure both CAT tabs above. For the preset, each test has A1–A7 and B1–B6. Enter zero for unused choices.</p>')
  if(page===6)view.insertAdjacentHTML('afterbegin','<div class="tools"><button class="on" onclick="download()">Download Excel</button><button onclick="nbaReport()">Full PDF</button></div>')
 }
@@ -600,12 +601,14 @@ function xml(z,path){
  return doc
 }
 const els=(x,k)=>Array.from(x.getElementsByTagNameNS('*',k))
-async function readBook(f,blank=false){
- if(!f||dirty&&!confirm('Discard unsaved edits and open this workbook?'))return
+async function readBook(f,blank=false,stored=null,setup=null){
+ if(opening||!f||dirty&&!confirm('Discard unsaved edits and open this workbook?'))return
+ opening=true
  try{
  if(f.size>12000000)throw Error('Maximum size is 12 MB.')
  let size=0
- const z=fflate.unzipSync(new Uint8Array(await f.arrayBuffer()),{filter:e=>{size+=e.originalSize;if(size>50000000)throw Error('Unpacked workbook is too large.');return true}})
+ const bytes=new Uint8Array(await f.arrayBuffer())
+ const z=fflate.unzipSync(bytes,{filter:e=>{size+=e.originalSize;if(size>50000000)throw Error('Unpacked workbook is too large.');return true}})
  if(!z['xl/workbook.xml'])throw Error('Choose an unencrypted .xlsx file.')
  const wb=xml(z,'xl/workbook.xml'),rels=els(xml(z,'xl/_rels/workbook.xml.rels'),'Relationship')
  const paths=['COURSE_DATA','CAT_1','CAT_2','T & CONS','CO_ATT'].map(name=>{
@@ -643,15 +646,23 @@ async function readBook(f,blank=false){
   if(/^[23]\.([EFGHIJKLMNOPQRSTVWXYZ]|AA)\d+$/.test(k)&&parseInt(k.match(/\d+$/)[0])>=28&&(!Number.isFinite(v)||v<0))throw Error('Invalid mark at '+k)
   if(/^4\.L/.test(k)&&(!Number.isFinite(v)||v<0||v>100))throw Error('Invalid terminal mark at '+k)
  }
- archive=z;locations=paths;replaceData(input);last=JSON.stringify(input);course=String(input['1.B3']||'Course');selected=students()[0]??0;undoStack=[];redoStack=[];dirty=0;opened=true
- document.querySelector('header').innerHTML='<b id="title"></b><small id="saved">Private session</small><button onclick="welcome()">New course</button>'+openButton+'<button onclick="nbaReport()">Full PDF</button><button onclick="download()">Download Excel</button>'
- go(blank?0:8)
- }catch(e){notify(e.message);if($('status'))$('status').textContent=e.message}
+ recordId=stored?.id||'';revision=stored?.rev||'';sourceBytes=stored?.source||(blank?'':encodeBytes(bytes))
+ archive=z;locations=paths;replaceData(setup||input);last=JSON.stringify(d);course=String(input['1.B3']||'Course');selected=students()[0]??0;undoStack=[];redoStack=[];dirty=0;opened=true
+ document.querySelector('header').innerHTML='<b id="title"></b><small id="saved">Private session</small><button class="on" onclick="listCourses()">Courses &amp; batches</button><button onclick="welcome()">New course</button>'+openButton+'<button onclick="nbaReport()">Full PDF</button><button onclick="download()">Download Excel</button>'
+ const screen=stored?.screen
+ exam=screen?.exam===3?3:2
+ if(students().includes(screen?.selected))selected=screen.selected
+ opening=false
+ go(screen&&[0,1,2,3,4,5,6,7,8,9,12,14,15,16,17,18].includes(screen.page)?screen.page:stored?8:blank?0:8)
+ if(stored){statusMessage('✓ Restored from browser');rememberScreen()}
+ else if(setup||!blank)persist()
+ else{try{localStorage.setItem(storeRoot+'probe','1');localStorage.removeItem(storeRoot+'probe');statusMessage('Autosave ready')}catch{statusMessage('Storage unavailable · download Excel',true)}}
+ }catch(e){opening=false;notify(e.message);if($('status'))$('status').textContent=e.message}
 }
 save=function(history=true){
  const now=JSON.stringify(d);if(now===last)return
  if(history){undoStack.push(last);if(undoStack.length>25)undoStack.shift();redoStack=[]}
- last=now;dirty=1;updateHeading();$('saved').textContent='Edited · download to keep'
+ last=now;dirty=1;updateHeading();persist()
 }
 download=function(){
  const incomplete=check()
@@ -682,9 +693,95 @@ download=function(){
   z[path]=serialize(doc)
  })
  const wb=xml(z,'xl/workbook.xml');els(wb,'calcPr').forEach(c=>{c.setAttribute('fullCalcOnLoad','1');c.setAttribute('calcMode','auto')});z['xl/workbook.xml']=serialize(wb)
- file(new Blob([fflate.zipSync(z)]),course+'-Assessment.xlsx');dirty=0;$('saved').textContent='Excel download requested'
+ file(new Blob([fflate.zipSync(z)]),course+'-'+(val('1.B2')||'Batch')+'-Assessment.xlsx');notify('Excel download requested')
 }
-welcome()
+const storeRoot='markbook-v3:',recordPrefix=storeRoot+'course:',recent=storeRoot+'recent'
+let recordId='',revision='',sourceBytes='',opening=false
+function uid(){return Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16)).join('-')}
+function encodeBytes(bytes){
+ let str=''
+ for(let j=0;j<bytes.length;j+=16384)str+=String.fromCharCode(...bytes.subarray(j,j+16384))
+ return btoa(str)
+}
+function decodeBytes(s){return Uint8Array.from(atob(s),v=>v.charCodeAt(0))}
+function readRecord(id){return JSON.parse(localStorage.getItem(recordPrefix+id)||'null')}
+function statusMessage(message,error=false){
+ const s=$('saved')
+ s.textContent=message;s.style.color=error?'#af361a':'#007264'
+}
+function rememberScreen(){
+ if(!recordId||opening||dirty)return
+ try{localStorage.setItem(recent,JSON.stringify({id:recordId,page,exam,selected}))}catch{}
+}
+function persist(){
+ try{
+  const current=readRecord(recordId)
+  const conflict=revision&&(current?.rev!==revision)
+  if(!recordId||conflict){recordId=uid();revision=''}
+  const now=Date.now(),rev=uid()
+  const item={id:recordId,rev,now,code:val('1.B3'),batch:val('1.B2'),name:val('1.B4'),semester:val('1.B6'),count:students().length,source:sourceBytes,values:encodeBytes(fflate.strToU8(JSON.stringify(d)))}
+  localStorage.setItem(recordPrefix+recordId,JSON.stringify(item))
+  revision=rev;dirty=0;rememberScreen()
+  statusMessage('✓ Saved in browser · '+new Date(now).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))
+  if(conflict)notify('Another tab changed this course. Your edits were saved as a separate copy.')
+ }catch(e){
+  dirty=1;statusMessage('Not saved · download Excel before closing',true)
+ }
+}
+const pickerPanel=document.createElement('dialog')
+pickerPanel.style.cssText='width:min(790px,96vw);border:1px solid #cddce6;border-radius:15px;color:#163447;padding:22px;max-height:85vh'
+document.body.append(pickerPanel)
+function listCourses(){
+ let records=[]
+ try{
+  for(const key of Object.keys(localStorage).filter(k=>k.startsWith(recordPrefix))){
+   const r=readRecord(key.slice(recordPrefix.length))
+   if(r&&/^[a-f0-9-]+$/.test(r.id))records.push(r)
+  }
+ }catch{notify('Cannot access all saved records. Check browser storage settings.')}
+ records.sort((a,b)=>b.now-a.now)
+ pickerPanel.innerHTML='<div class="line"><h1>Courses & batches</h1><button onclick="pickerPanel.close()">Close</button></div><p>Saved in this browser profile. Anyone using this profile can open these records. Keep an Excel backup before clearing site data.</p><div class="tools"><button class="on" onclick="pickerPanel.close();welcome()">New course</button><button onclick="copySetup()">New batch from current course</button></div><p>New batch copies course settings and question patterns. Students, marks and exam dates start blank.</p><input id="findDraft" placeholder="Search course, semester or batch" style="width:100%"><div id="savedList"></div>'
+ const draw=()=>{
+  const search=$('findDraft').value.trim().toLowerCase()
+  $('savedList').innerHTML=records.filter(x=>[x.code,x.name,x.batch,x.semester].join(' ').toLowerCase().includes(search)).map(x=>'<article><div class="line"><strong>'+esc(x.code||'Untitled course')+' · '+esc(x.batch||'No batch')+' · Sem '+esc(x.semester||'—')+'</strong><small>'+esc(new Date(x.now).toLocaleString())+'</small></div><p>'+esc(x.name||'Course draft')+' · '+Number(x.count)+' students</p><div class="tools"><button class="on" onclick="switchDraft(\''+x.id+'\')">'+(x.id===recordId?'Current course':'Open')+'</button><button class="bad" onclick="removeDraft(\''+x.id+'\')">Delete</button></div></article>').join('')||'<p>No matching saved courses.</p>'
+ }
+ $('findDraft').oninput=draw;draw()
+ if(!pickerPanel.open)pickerPanel.showModal()
+}
+function copySetup(){
+ const batch=prompt('Year of joining or batch name')
+ if(!batch?.trim())return
+ const setup={}
+ for(const [k,v] of Object.entries(d)){
+  const row=Number(k.slice(2).match(/\d+$/)[0])
+  if(k[0]==='1'&&row<14||['2','3'].includes(k[0])&&row<28&&k.slice(2)!=='B4')setup[k]=v
+ }
+ setup['1.B2']=batch.trim();pickerPanel.close()
+ readBook(new File([decodeBytes(blankWorkbook)],'Blank.xlsx'),true,null,setup)
+}
+async function switchDraft(id,screen=null){
+ try{
+  const r=readRecord(id);if(!r)throw Error('Draft unavailable')
+  const bytes=decodeBytes(r.source||blankWorkbook)
+  const data=JSON.parse(fflate.strFromU8(decodeBytes(r.values)))
+  pickerPanel.close()
+  await readBook(new File([bytes],'Course.xlsx'),true,{...r,screen},data)
+ }catch{notify('This draft could not be opened. Its saved record has been preserved.');if(!opened)welcome()}
+}
+function removeDraft(id){
+ const r=readRecord(id)
+ if(!r||!confirm('Permanently delete '+(r.code||'Untitled')+' · '+(r.batch||'No batch')+' and its marks from this browser?'))return
+ localStorage.removeItem(recordPrefix+id)
+ if(id===recordId){localStorage.removeItem(recent);recordId='';revision='';dirty=0;pickerPanel.close();welcome()}else listCourses()
+}
+function startSession(){
+ let screen
+ try{screen=JSON.parse(localStorage.getItem(recent))}
+ catch{}
+ if(screen?.id)return switchDraft(screen.id,screen)
+ welcome()
+}
+startSession()
 
 function reportsPage(){
  view.innerHTML+='<article><h2>Complete assessment record</h2><p>Includes the selected student, all charts, analysis registers and corrective action pages. Keep reports private.</p>'+picker()+'<button class="on" onclick="nbaReport()">Full NBA PDF</button><button onclick="sectionPDF(null)">All analyses PDF</button></article><article><h2>Individual analyses</h2>'+analysisNames.map((n,i)=>'<button onclick="sectionPDF('+i+')">'+n+' PDF</button>').join('')+'</article>'
