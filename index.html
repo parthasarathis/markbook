@@ -1,0 +1,662 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><script src="./charts.js"></script><script src="./fflate.js"></script><title>Markbook · Assessment register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152f41;font:15px system-ui}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#112e42;color:white;padding:18px 5%;font-size:21px}header b:first-letter{color:#65e2c1}small{font-size:13px;color:#537083}header small{margin-left:auto;color:#bde8df}button,input,select{font:inherit;border-radius:7px;border:1px solid #cfdbe1;background:white;color:inherit;padding:9px 12px}button{cursor:pointer;font-weight:600;color:#214358}button:hover,input:focus,select:focus{outline:2px solid #37b59e}button.on,header button{background:#007869;color:white;border-color:transparent}nav{padding:12px 5%;background:white;gap:5px;border-bottom:1px solid #dae3ea}nav button{border:0;font-size:14px}main{width:90%;max-width:1550px;margin:30px auto}h1{font-size:29px;letter-spacing:-1px;margin:6px 0}h2{font-size:18px;margin:26px 0 12px}p{color:#506878;line-height:1.55}section,.box{background:white;border:1px solid #dae4ea;border-radius:12px;overflow:auto;max-height:65vh}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px;padding:24px}label{display:grid;gap:8px;font-size:13px;font-weight:600}table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;white-space:nowrap;font-size:14px}td,th{padding:7px 10px;border-bottom:1px solid #e6edf0}th{position:sticky;top:0;background:#e3edf1;padding:14px 10px;z-index:2}td:first-child{position:sticky;left:0;background:#f9fbfc;font-weight:600;z-index:1}td input,td select{padding:7px;width:100%;min-width:76px}td input[type=number]{width:85px}input:invalid{background:#ffe1da}input:disabled{background:#eef2f4}.line{justify-content:space-between;margin-bottom:16px}strong{color:#007869}footer{margin:24px 0;color:#647983;font-size:13px}
+body{background:#f2f5f8;font:14px "Segoe UI",sans-serif;padding-left:204px;color:#142f45}header{padding:16px 3%;background:white;color:#12354c;border-bottom:1px solid #dde5eb}header b{font-size:17px}header small{color:#167367}nav{position:fixed;inset:0 auto 0 0;width:204px;background:#102e43;color:white;padding:22px 12px;display:block;overflow:auto;z-index:8}nav b{display:block;font-size:21px;padding:0 12px 25px;color:#70dfc8}nav button{background:transparent;color:#d9e7ee;width:100%;text-align:left;padding:10px 13px;margin:2px 0;font-weight:500}nav small{display:block;padding:14px 13px 6px;color:#95b4c7;font-size:10px;letter-spacing:1.5px}main{width:94%;margin:24px auto}h1{font-size:28px}h2{margin:18px 0 12px}button{font-size:13px}button:disabled{opacity:.45;cursor:default}article,.tile{background:white;border:1px solid #dde6ec;border-radius:14px;padding:18px;min-width:0}.metrics,.panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}.panels{grid-template-columns:repeat(2,minmax(0,1fr))}.tile b{display:block;font-size:27px;margin-top:7px}.tile{border-top:3px solid #158876}.tile small{font-weight:600}.plot{height:270px}article h2{font-size:16px;margin:0}article button{margin:4px}article p{margin:7px 0 14px}.alert{padding:12px 16px;background:#fff3de;color:#81400b;border-radius:9px}#live .strip{flex-wrap:wrap}td:first-child{max-width:230px;white-space:normal;min-width:75px}th:first-child{left:0;z-index:3}input:focus{background:#ecfff8}#toast{position:fixed;bottom:20px;right:20px;max-width:420px;padding:16px;background:#14394c;color:white;z-index:30;border-radius:10px}#toast:empty{display:none}.bad{color:#b44318}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#pick{max-width:240px}#preview{margin-top:16px}#preview .box{max-height:40vh}#preview button{margin:12px 5px}#filter{margin:8px 0}#batchLink{display:none}
+@media(max-width:1020px){body{padding:0}nav{position:static;width:100%;display:flex;flex-wrap:nowrap;padding:6px;gap:2px}nav button{white-space:nowrap;width:auto}nav b,nav small{display:none}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.panels{grid-template-columns:1fr}.tile{padding:12px}.tile b{font-size:22px}header{gap:6px}td:first-child{max-width:135px}main{width:96%}}
+
+.openBook{background:#00786a;color:white;display:inline-flex;padding:12px 20px;border-radius:8px;cursor:pointer}.openBook input{position:absolute;opacity:0;width:1px;height:1px}header .openBook{padding:9px 12px}article{margin:12px 0}hr{border:0;border-top:1px solid #dbe4eb;margin:24px 0}
+</style>
+<header></header><nav></nav><main><div id="view"></div><footer>Private browser session · Save an Excel copy before closing.</footer></main>
+<style>
+#live{margin:12px 0 18px;background:white;border:1px solid #dae4ea;border-radius:12px;padding:14px}
+#live .line{margin:0 0 8px}
+#live .strip{display:flex;overflow:auto;gap:12px;padding:4px 0}
+#live .strip span{white-space:nowrap;font-size:13px}
+#live .strip b{margin-left:5px;color:#007869}
+#live .strip span+span{border-left:1px solid #dce6ec;padding-left:12px}
+#live .meter{display:inline-block;width:105px;height:7px;background:#e7eef2;border-radius:6px;margin-right:10px;overflow:hidden}
+#live .meter i{display:block;height:100%;background:#008576}
+#live td{padding:10px}
+#live .warn{color:#965008}
+</style>
+<script>
+function attainment(){
+ const ids=students().filter(i=>val('1.C'+(14+i))),n=ids.length,qs=[...active(2),...active(3)]
+ let pending=ids.some(i=>val('4.L'+(28+i))===''||!val('1.B'+(14+i))||qs.some(q=>val(q.k+(28+i))===''&&!(q.a&&val(q.k[0]+'.D'+(28+i))==='Absent')))
+ const co=cos().map((name,j)=>{
+  const r=j+3,cut=({S:90,A:80,B:70,C:60})[val('1.D'+r)],goal=val('1.E'+r)
+  const parts=qs.filter(q=>q.co===name),max=parts.reduce((sum,q)=>sum+q.cap,0)
+  let inside=0,outside=0
+  for(const i of ids){
+   const row=i+28,points=parts.reduce((sum,q)=>sum+Number(val(q.k+row)),0)
+   if(max&&points/max>=cut/100)inside++
+   if(+val('4.L'+row)>=cut)outside++
+  }
+  const score=n&&cut&&max?0.4*(inside/n)+0.6*(outside/n):null
+  return {name,r,cut,goal,max,inside,outside,score}
+ })
+ const po=seq(14).map(i=>{
+  const name=i<12?'PO'+(i+1):'PSO'+(i-11)
+  let sum=0,weight=0,links=[],missing=false
+  for(const c of co){
+   const w=({S:3,M:2,L:1})[val('1.'+col(i+7)+c.r)]||0
+   if(!w)continue
+   links.push(c.name+' × '+w);weight+=w
+   if(c.score===null)missing=true
+   else sum+=c.score*w
+  }
+  return {name,links,score:missing?null:weight?sum/weight*3:0}
+ })
+ return {n,co,po,pending}
+}
+function refreshLive(){
+ const panel=document.getElementById('live')
+ if(!panel)return
+ const {n,co,po,pending}=attainment()
+ const pct=x=>x===null?'—':(100*x).toFixed(2)+'%',points=x=>x===null?'—':x.toFixed(3)
+ const strip=(items,fmt)=>'<div class="strip">'+items.map(x=>'<span>'+x.name+'<b>'+fmt(x.score)+'</b></span>').join('')+'</div>'
+ const meter=(x,label)=>x===null?'—':'<span class="meter"><i style="width:'+Math.min(100,x*100)+'%"></i></span><strong>'+label+'</strong>'
+ if(page!==7){
+ panel.innerHTML='<div class="line"><strong>Live attainment · '+n+' students</strong><button onclick="page=7;render()">View breakdown →</button></div>'+strip(co,pct)+strip(po,points)+'<small>PO and PSO scores out of 3. '+(pending?'Provisional · blank marks count as zero.':'')+'</small>'
+ return
+ }
+ const count=x=>x+' / '+n+' · '+pct(x/n)
+ panel.innerHTML='<div class="line"><strong>Course outcomes · '+n+' students</strong><button onclick="page=3;render()">Edit CAT 1</button></div><p>Each student must reach the proficiency threshold for the outcome. The percentage who qualify contributes 40% from internal assessments and 60% from the term exam.</p>'+
+ (pending?'<p class="warn">Provisional results. Blank marks count as zero.</p>':'')+
+ (!co.length||!n?'<p>Add students and set up course outcomes first.</p>':
+ grid(['CO','Proficiency','Internal max','Internal · 40%','Term · 60%','Attainment','Target','Result'],co.map(c=>[
+ c.name,c.cut?c.cut+'%':'—',c.max,c.cut&&c.max?count(c.inside):'—',c.cut?count(c.outside):'—',meter(c.score,pct(c.score)),c.goal===''?'—':c.goal+'%',c.score===null?'Check setup':c.goal===''?'—':c.score+1e-12>=c.goal/100?'<strong>Met</strong>':'<span class="warn">Below target</span>']))+
+ '<h2>Program outcomes &amp; program specific outcomes</h2><p>Each score is the weighted average of mapped CO attainment multiplied by 3. Strong, medium and low mappings carry weights of 3, 2 and 1. Unmapped outcomes score zero.</p>'+
+ grid(['Outcome','Score / 3','Mapped COs and weights'],po.map(x=>[x.name,meter(x.score===null?null:x.score/3,points(x.score)),x.links.join('  ·  ')||'Unmapped'])))
+}
+</script>
+
+<script>
+const tabs=['Course','Students','Question pattern','CAT 1','CAT 2','Term & survey','Review','Attainment'],seq=n=>Array.from({length:n},(_,i)=>i),col=i=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]||'A'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i-26],key='markbook-v1',d={},val=k=>d[k]??'',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+
+let page=0,exam=2
+function field(k,options,max,disabled=false){
+let a=' data-k="'+k+'" '+(disabled?'disabled':'')
+return Array.isArray(options)?'<select'+a+'>'+['',...options].map(x=>'<option '+(String(x)==val(k)?'selected':'')+'>'+x+'</option>').join('')+'</select>':'<input'+a+' type="'+(options||'text')+'" value="'+esc(val(k))+'" '+(max?'min="0" step="any" max="'+max+'"':'')+'>'
+}
+const num=(k,m=100)=>field(k,'number',m),grid=(h,rows)=>'<div class=box><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const students=()=>seq(75).filter(i=>val('1.B'+(14+i))||val('1.C'+(14+i))),cos=()=>seq(+val('1.B5')).map(i=>'CO'+(i+1)),who=i=>esc(val('1.B'+(14+i)))+' · '+esc(val('1.C'+(14+i)))
+function questions(e){return seq(22).map(i=>{
+let a=i<16,r=3+(a?i:i-16),base=e+'.',ks=seq(4).map(j=>base+col((a?4:10)+j)+r),[name,co,max,type]=ks.map(val)
+return {a,ks,name,co,max,type,k:base+col(a?4+i:21+i-16),cap:type=='NONE'?0:max/(type=='CHOICE'?2:1)}
+})}
+const active=e=>questions(e).filter(q=>q.name&&q.co&&q.max&&q.type&&q.cap)
+function total(e,i,a){let qs=active(e).filter(q=>q.a==a),values=qs.map(q=>val(q.k+(28+i)))
+return !qs.length?'—':values.includes('')?'Pending':+(values.reduce((s,x)=>s+x,0).toFixed(3))}
+function render(){
+document.querySelector('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(page==i?'on':'')+'" onclick="page='+i+';render()">'+t+'</button>').join('')
+let ss=students(),cs=cos(),html='<small>ASSESSMENT REGISTER &nbsp; / &nbsp; '+ss.length+' OF 75 STUDENTS</small><div class=line><h1>'+tabs[page]+'</h1>'+(page<7?'<button onclick="page++;render()">Next · '+tabs[page+1]+' →</button>':'')+'</div>'
+if(!page){
+html+='<section>'+['Batch (year of joining)','Course code','Course name','Number of COs','Semester','Faculty name'].map((x,i)=>'<label>'+x+field('1.B'+(2+i),i==3?seq(8).map(j=>j+1):null)+'</label>').join('')+'</section><h2>Course outcomes</h2><p>Select the number of COs above. Proficiency grades S, A, B and C correspond to 90%, 80%, 70% and 60%.</p>'
+if(cs.length)html+=grid(['Outcome','Proficiency','Expected attainment %','Weightage',...seq(12).map(i=>'PO'+(i+1)),'PSO1','PSO2'],cs.map((c,i)=>[c,field('1.D'+(i+3),['S','A','B','C']),num('1.E'+(i+3)),num('1.F'+(i+3)),...seq(14).map(j=>field('1.'+col(7+j)+(i+3),['S','M','L','-']))]))
+}
+if(page==1)html+='<p>Paste two columns from Excel into the first registration field, without headings. Keep each student on the same row after entering marks.</p>'+grid(['No.','Registration number','Student name'],seq(75).map(i=>[i+1,field('1.B'+(14+i)),field('1.C'+(14+i))]))
+if(page==2){
+html+='<div class=line><div>'+[2,3].map(e=>'<button class="'+(e==exam?'on':'')+'" onclick="exam='+e+';render()">CAT '+(e-1)+'</button>').join(' ')+'</div></div><section><label>Faculty in charge'+field(exam+'.B3')+'</label><label>Exam date'+field(exam+'.B4','date')+'</label></section><p>Fill only the questions used. Enter both alternatives as Choice. Each contributes half its maximum to the available marks. Use B1 and B2 for the first two assignment labels in Excel.</p>'
+for(let a of [true,false])html+='<h2>'+(a?'Test':'Assignment')+'</h2>'+grid(['Slot','Question','Outcome','Maximum','Type'],questions(exam).filter(q=>q.a==a).map(({ks:k},i)=>[i+1,field(k[0]),field(k[1],cs),num(k[2],1000),field(k[3],['COMPULSORY','CHOICE','NONE'])]))
+}
+if([3,4,5,7].includes(page))html+='<div id="live"></div>'
+if(page==3||page==4){
+let e=page-1,qs=active(e)
+html+='<p>Paste a block of scores or press Enter to move down. Use zero for an unattempted option. Absence disables test scores and leaves assignments available.</p>'
+if(!qs.length||!ss.length)html+='<strong>Add students and complete the question pattern for this CAT first.</strong>'
+else html+=grid(['Student','Attendance',...qs.map(q=>(q.a?'':'Assignment ')+esc(q.name)+' / '+q.max+'<br><small>'+esc(q.co)+'</small>'),'Test','Assignment'],ss.map(i=>[who(i),field(e+'.D'+(28+i),['Attended','Absent']),...qs.map(q=>field(q.k+(28+i),'number',q.max,q.a&&val(e+'.D'+(28+i))=='Absent')),...[true,false].map(a=>'<strong id="t'+i+a+'">'+total(e,i,a)+'</strong>')]))
+}
+if(page==5)html+='<p>Term marks are out of 100. Survey responses are optional.</p>'+grid(['Student','Term / 100',...cs.map(c=>c+' survey')],ss.map(i=>[who(i),num('4.L'+(28+i)),...cs.map((_,j)=>field('4.'+col(20+j)+(28+i),'number'))]))
+if(page==6){
+let issues=check()
+html+='<p>See Attainment for live CO and PO results. Total attainment uses 40% internal and 60% external.</p><h2>'+issues.length+' items to review</h2>'+issues.slice(0,8).map(x=>'<p>'+esc(x)+'</p>').join('')+grid(['Student','CAT 1','Assignment 1','CAT 2','Assignment 2','Term'],ss.map(i=>[who(i),...[2,3].flatMap(e=>[val(e+'.D'+(28+i))=='Absent'?'Absent':total(e,i,true),total(e,i,false)]),val('4.L'+(28+i))]))
+}
+view.innerHTML=html
+refreshLive()
+}
+function check(){
+let errors=[],ids=new Set(),ss=students()
+if(!ss.length||!cos().length)errors.push('Set up course outcomes and students.')
+for(let e of [2,3]){
+if(!active(e).length||questions(e).some(q=>q.ks.some(k=>val(k)!=='')&&q.type!='NONE'&&(!q.name||!cos().includes(q.co)||!q.max||!q.type)))errors.push('Check CAT '+(e-1)+' pattern.')
+}
+for(let i of ss){
+let id=val('1.B'+(14+i)),r=28+i
+if(!id||!val('1.C'+(14+i))||ids.has(id))errors.push('Check roster row '+(i+1))
+ids.add(id)
+for(let e of [2,3]){
+let state=val(e+'.D'+r)
+if(!state||active(e).some(q=>!(q.a&&state=='Absent')&&val(q.k+r)===''))errors.push(id+' · CAT '+(e-1)+' incomplete')
+}
+if(val('4.L'+r)==='')errors.push(id+' · Term missing')
+}
+return errors
+}
+function save(){}
+function edit(x){
+if(!x.dataset.k)return
+if(!x.validity.valid){x.reportValidity();return}
+let k=x.dataset.k,v=x.value.trim()
+if(k.match(/^[23]\.D\d+/)&&v=='Absent'){
+let keys=questions(+k[0]).filter(q=>q.a).map(q=>q.k+k.slice(3))
+if(keys.some(t=>val(t)!=='')&&!confirm('Clear this student’s test marks for absence?'))return render()
+keys.forEach(t=>delete d[t])
+}
+d[k]=v!==''&&x.type=='number'?+v:v
+if(k=='1.B5'&&v)d[k]=+v
+save()
+refreshLive()
+if(k=='1.B5'||x.tagName=='SELECT'&&page>=3)render()
+else if(page==3||page==4){let i=+k.match(/\d+$/)[0]-28;for(let a of [true,false])document.getElementById('t'+i+a).textContent=total(page-1,i,a)}
+}
+view.oninput=e=>edit(e.target)
+view.onfocusout=e=>{let x=e.target;if(x.dataset.k&&!x.validity.valid){x.value=val(x.dataset.k);alert('Score outside the allowed range. Previous value restored.')}}
+view.onkeydown=e=>{if(e.key=='Enter'&&e.target.closest('td')){let c=e.target.closest('td');c.parentNode.nextElementSibling?.cells[c.cellIndex].querySelector('input,select')?.focus()}}
+view.onpaste=e=>{
+let t=e.clipboardData.getData('text/plain').replaceAll('\r','').replace(/\n$/,''),c=e.target.closest('td')
+if(!c||!/[\t\n]/.test(t))return
+e.preventDefault()
+let rows=c.closest('table').rows,updates=[]
+for(let [i,line] of t.split('\n').entries())for(let [j,v] of line.split('\t').entries()){
+let x=rows[c.parentNode.rowIndex+i]?.cells[c.cellIndex+j]?.querySelector('input')
+if(!x||x.disabled||x.type=='number'&&v!==''&&(!Number.isFinite(+v)||+v<0||+v>+x.max))return alert('Paste cancelled. Check the range and maximum marks.')
+updates.push([x,v])
+}
+for(let [x,v] of updates){x.value=v;edit(x)}render()
+}
+let course='',rev=null,chain=Promise.resolve(),plots=[],pendingUpload,undoStack=[],redoStack=[],last='',selected=0,dirty=0,errText='',chartPage=0
+const $=id=>document.getElementById(id),oldRender=render,oldEdit=edit
+document.body.insertAdjacentHTML('beforeend','<div id="toast"></div>')
+function notify(s){$('toast').textContent=s;clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').textContent='',5500)}
+window.onunhandledrejection=e=>notify(e.reason.message)
+function file(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function replaceData(x){Object.keys(d).forEach(k=>delete d[k]);Object.assign(d,x)}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+function undo(back=true){const a=back?undoStack:redoStack,b=back?redoStack:undoStack;if(!a.length)return notify('No more changes');b.push(last);replaceData(JSON.parse(a.pop()));save(false);render()}
+function go(i){page=i;render();window.scrollTo(0,0)}
+const analysisNames=['CAT 1 analysis','CAT 2 analysis','Internal attainment','External attainment','CO and PO attainment']
+function analyse(k){
+ const r=attainment(),ids=students().filter(i=>val('1.C'+(14+i))),external=k===3,cat=k<2
+ const qs=(cat?[k+2]:[2,3]).flatMap(e=>active(e))
+ const value=(i,q)=>Number(val(q.k+(28+i)))
+ const cs=r.co.map(c=>{
+  const q=qs.filter(x=>x.co===c.name),max=external?100:q.reduce((s,x)=>s+x.cap,0)
+  let marks=ids.map(i=>external?Number(val('4.L'+(28+i))):q.reduce((s,x)=>s+value(i,x),0))
+  let pass=marks.filter(m=>max&&m/max>=c.cut/100).length
+  return {...c,max,marks,pass,rate:max&&c.cut&&ids.length?100*pass/ids.length:null}
+ }).filter(c=>c.max)
+ const series=cs.map(c=>c.name)
+ let title=['CO distribution · CAT 1','CO distribution · CAT 2','Internal CO distribution','Terminal examination · external attainment','Total CO attainment'][k]
+ const note=['Test and assignment maxima by CO. Choice alternatives contribute half of their nominal maximum.','Test and assignment maxima by CO. Choice alternatives contribute half of their nominal maximum.','CAT 1 and CAT 2 including assignments. Combined marks are divided by the available marks for each CO.','One terminal score out of 100 is compared with each CO threshold. The external rate contributes 60% to final attainment.','Final CO attainment uses 40% internal and 60% external. Mapped PO and PSO scores are normalised to 3.'][k]
+ const bars=(categories,sets,limit)=>({grid:{top:64,left:50,right:18,bottom:52},legend:{top:5},xAxis:{type:'category',data:categories,axisLabel:{interval:0,rotate:categories.length>9?40:0}},yAxis:{type:'value',max:limit},series:sets.map(([name,data])=>({name,type:'bar',data,barMaxWidth:38,label:{show:true,position:'top',fontSize:12,formatter:p=>Number(p.value).toFixed(limit===3?3:1)}}))})
+ const opts=k<3?{legend:{bottom:2},series:[{type:'pie',center:['50%','45%'],radius:'64%',data:cs.map(c=>({name:c.name,value:c.max})),label:{formatter:'{b}  {c} marks\n{d}%',fontSize:13}}]}:bars(series,[['Expected %',cs.map(c=>+c.goal)],['Achieved %',cs.map(c=>external?c.rate:c.score==null?null:100*c.score)]],100)
+ const charts=[[title,opts]]
+ if(k===4)charts.push(['PO and PSO attainment',bars(r.po.map(p=>p.name),[['Score',r.po.map(p=>p.score)]],3)])
+ const head= k===4?['CO','Internal %','External %','Target %','Total %','Status']:['CO','Max','Cutoff %','Met','Below','Rate %',...(cat?[]:['Weighted pp'])]
+ const summary=cs.map(c=>k===4?[c.name,fmt(100*c.inside/r.n),fmt(100*c.outside/r.n),c.goal,c.score==null?'-':fmt(c.score*100),c.score==null||c.goal===''?'Review':c.score*100+1e-9>=c.goal?'Met':'Below']:[c.name,c.max,c.cut||'-',c.pass,ids.length-c.pass,fmt(c.rate),...(cat?[]:[fmt(c.rate*(external?.6:.4))])])
+ const headings=['No.','Registration','Student',...(cat?['Test','Asgn','Total']:external?['Term']:[]),...series]
+ const rows=ids.map((i,j)=>{
+ const a=cat?total(k+2,i,true):0,b=cat?total(k+2,i,false):0
+ return [i+1,val('1.B'+(14+i)),val('1.C'+(14+i)),...(cat?[val((k+2)+'.D'+(28+i))==='Absent'?'AB':a,b,Number.isFinite(a)&&Number.isFinite(b)?+(a+b).toFixed(2):'-']:external?[val('4.L'+(28+i))]:[]),...cs.map(c=>external?(c.marks[j]>=c.cut?'Met':'Below'):fmt(100*c.marks[j]/c.max))]
+ })
+ const questionRows=cat?qs.map(q=>{
+ let vals=finite(ids.map(i=>val(q.k+(i+28)))),avg=mean(vals)
+ return [(q.a?'Test ':'Asgn ')+q.name,q.co,q.type,q.max,vals.length,fmt(avg),avg==null?'-':fmt(avg*100/q.max)]
+ }):[]
+ const raw=cat?ids.map((i,j)=>[i+1,val('1.B'+(14+i)),...qs.map(q=>val(q.k+(28+i))),...cs.map(c=>c.marks[j])]):[]
+ const rawhead=['No.','Registration',...qs.map(q=>(q.a?'':'Asgn ')+q.name),...cs.map(c=>c.name)]
+ return {raw,rawhead,k,ids,cs,charts,note,head,summary,headings,rows,questionRows,qhead:['Item','CO','Type','Max','Count','Mean','Mean %'],pending:r.pending}
+}
+function makeChart(div,opts){
+ const ch=echarts.init(div);ch.setOption({animation:false,color:['#3265a1','#008476','#edac43','#925897','#5999bb','#db7751','#579553','#6f7e95'],tooltip:{renderMode:'richText',confine:true},...opts});return ch
+}
+function analysisPage(k){
+ const a=analyse(k)
+ view.innerHTML='<div class="line"><h1>'+analysisNames[k]+'</h1><button class="on" onclick="sectionPDF('+k+')">Download PDF</button></div><p>'+a.note+'</p>'+(a.pending?'<p class="alert">Provisional · blank scores count as zero in attainment.</p>':'')
+ for(let [title,opt] of a.charts){
+ const art=document.createElement('article');art.innerHTML='<h2>'+title+'</h2><div style="height:330px;min-width:540px"></div>';art.style.overflow='auto';view.append(art);plots.push(makeChart(art.lastChild,opt))
+ }
+ view.insertAdjacentHTML('beforeend','<h2>Outcome summary</h2>'+grid(a.head,a.summary)+(k<2?'<p>CAT-only proficiency is diagnostic. The final internal calculation uses both assessments.</p><h2>Question analysis</h2>'+grid(a.qhead,a.questionRows.map(row=>row.map(esc)))+'<h2>Question and CO marks</h2>'+grid(a.rawhead.map(esc),a.raw.map(row=>row.map(esc))):'')+(k<4?'<h2>Student register</h2><p>'+(k===3?'Met or below each outcome threshold.':'CO columns show percentages of available marks.')+'</p>'+grid(a.headings,a.rows.map(row=>row.map(esc))):grid(['Outcome','Score / 3','Weights'],attainment().po.map(p=>[p.name,p.score?.toFixed(3)??'-',p.links.join(', ')||'Unmapped']))))
+}
+async function sectionPDF(which,append=false){
+ const {PDFDocument,StandardFonts,rgb}=PDFLib,doc=await PDFDocument.create(),reg=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold)
+ const ink=rgb(.065,.19,.28),teal=rgb(0,.43,.39),pale=rgb(.92,.96,.97),gray=rgb(.26,.36,.44)
+ const list=(which===null?[0,1,2,3,4]:[which]).map(analyse),label=course+'   /   '+val('1.B2')+' batch',courseName=val('1.B4')
+ let p
+ function rect(x,y,w,h,color){p.drawRectangle({x,y:842-y-h,width:w,height:h,color})}
+ function tx(t,x,y,size=10,b=false,color=ink,width=522){
+  let f=b?bold:reg,s=String(t??'').replace(/[^\x20-\x7e\xa0-\xff]/g,'-')
+  while(size>6&&f.widthOfTextAtSize(s,size)>width)size-=.25
+  if(f.widthOfTextAtSize(s,size)>width){while(s.length&&f.widthOfTextAtSize(s+'...',size)>width)s=s.slice(0,-1);s+='...'}
+  p.drawText(s,{x,y:842-y,size,font:f,color})
+ }
+ function top(title,sub){
+  p=doc.addPage([595,842]);rect(34,28,527,4,teal);tx('ASSESSMENT EVIDENCE     /     '+label,35,54,9,true,teal)
+  tx(title,35,88,21,true);tx(courseName,36,110,10,true,gray)
+  tx(sub,36,130,9,false,gray)
+ }
+ function table(head,rows,y,widths,step=20){
+  const ww=widths||head.map(()=>525/head.length)
+  ;[head,...rows].forEach((row,j)=>{
+   const top=y+j*step
+   if(j===0||j%2===0)rect(35,top,525,step,j?pale:ink)
+   let x=35;row.forEach((v,i)=>{tx(v,x+3,top+step*.68,8,!j,j?ink:rgb(1,1,1),ww[i]-6);x+=ww[i]})
+  })
+ }
+ async function plot(pair,y,h){
+  const div=document.createElement('div');div.style.cssText='width:940px;height:'+Math.round(h*940/520)+'px;position:absolute;left:-9999px';document.body.append(div)
+  const ch=makeChart(div,pair[1])
+  const png=ch.getDataURL({pixelRatio:2,backgroundColor:'#ffffff'});ch.dispose();div.remove()
+  const im=await doc.embedPng(png);p.drawImage(im,{x:37,y:842-y-h,width:520,height:h})
+ }
+ for(const a of list){
+  const k=a.k,t=analysisNames[k]
+  top(t,a.note)
+  tx(a.charts[0][0],36,162,13,true,teal);await plot(a.charts[0],170,258)
+  table(a.head,a.summary,450)
+  tx(a.pending?'Provisional: blanks count as zero.':a.ids.length+' enrolled students',36,666,10,true,teal)
+  tx(k<2?'Rates show CAT-only proficiency. Combined internal attainment includes both CATs and assignments.':k===4?'Final attainment = 40% internal + 60% external.':'Weighted pp = contribution to final attainment in percentage points.',36,691)
+  if(k<2){
+   top(t+'  /  Questions','Recorded zeroes include unselected choices. Compare the combined choice block before interpreting individual averages.')
+   table(a.qhead,a.questionRows,154,[92,52,106,55,65,75,80],23)
+  }
+  if(k<2){
+   for(let j=2;j<a.rawhead.length;j+=17){
+    const portion=row=>[...row.slice(0,2),...row.slice(j,j+17)]
+    const h=portion(a.rawhead)
+    for(let i=0;i<a.raw.length;i+=32){
+     top(t+'  /  Marks by question','Raw marks by registration. CO columns total the mapped test and assignment marks. Unattempted alternatives can be zero.')
+     table(h,a.raw.slice(i,i+32).map(portion),151,[23,86,...Array(h.length-2).fill(416/(h.length-2))],19)
+    }
+   }
+  }
+  if(k===4){
+   top('PO and PSO attainment','A weighted mean of mapped course outcomes, normalised to 3. Unmapped outcomes score zero.')
+   await plot(a.charts[1],145,245)
+   table(['Outcome','Score / 3','CO mapping weights'],attainment().po.map(x=>[x.name,x.score?.toFixed(3)??'-',x.links.join('   ')||'Unmapped']),415,[85,80,360],22)
+   continue
+  }
+  for(let i=0;i<a.rows.length;i+=32){
+   top(t+'  /  Student register',k===3?'Terminal mark out of 100 and threshold status by outcome.':'Test and assignment scores are marks. CO columns are percentages of the available marks.')
+   const count=a.headings.length-3
+   table(a.headings,a.rows.slice(i,i+32),151,[23,78,111,...Array(count).fill(313/count)],19)
+  }
+ }
+ if(!append)doc.getPages().forEach((pg,i)=>{p=pg;rect(35,793,525,1,teal);tx('CONFIDENTIAL    /    '+label,35,812,8,true,gray);tx((i+1)+' / '+doc.getPageCount(),510,812,9,true,teal)})
+ const blob=new Blob([await doc.save()],{type:'application/pdf'})
+ if(append)return blob
+ file(blob,course+'-'+(which===null?'All-analyses':analysisNames[which])+'.pdf')
+}
+
+const labels=[...tabs,'Dashboard','Charts','Excel upload','Verification','Reports','Manage courses',...analysisNames]
+function navBar(){
+ document.querySelector('nav').innerHTML='<b>◆ Markbook</b>'+[['OVERVIEW',8,9,7],['ANALYSIS',14,15,16,17,18],['DATA ENTRY',0,1,2,3,4,5],['OUTPUT',6,12]].map(([group,...ids])=>'<small>'+group+'</small>'+ids.map(i=>'<button class="'+(page===i?'on':'')+'" onclick="go('+i+')">'+labels[i]+'</button>').join('')).join('')
+}
+function titleBlock(){return '<small>ASSESSMENT REGISTER &nbsp; / &nbsp; '+esc(course)+'</small><h1>'+labels[page]+'</h1>'}
+render=function(){
+ plots.forEach(x=>x.dispose());plots=[];pendingUpload=null
+ $('title').textContent=val('1.B3')+'   /   '+val('1.B2')+' batch'
+ if(page<8){
+ oldRender()
+ if(page<=5){
+ let anchor=view.querySelector('.box')
+ if(anchor)anchor.insertAdjacentHTML('beforebegin','<div class="tools"><button onclick="undo()">↶ Undo</button><button onclick="undo(false)">↷ Redo</button>'+([3,4,5].includes(page)?'<input id="filter" placeholder="Find student" oninput="filterRows(this.value)">':'')+'</div>')
+ }
+ }else{
+ view.innerHTML=titleBlock()
+ if(page==8||page==9)dashboard()
+ if(page==12)reportsPage()
+
+ if(page>=14)analysisPage(page-14)
+ }
+ navBar()
+}
+function filterRows(v){view.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.cells[0].textContent.toLowerCase().includes(v.toLowerCase()))}
+const priorKey=view.onkeydown
+view.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow'))return priorKey(e)
+ const c=e.target.closest('td');if(!c||e.target.tagName!='INPUT')return
+ const i=c.parentNode.rowIndex+(e.key=='ArrowDown')-(e.key=='ArrowUp'),j=c.cellIndex+(e.key=='ArrowRight')-(e.key=='ArrowLeft')
+ e.preventDefault();c.closest('table').rows[i]?.cells[j]?.querySelector('input,select')?.focus()
+}
+const prevPaste=view.onpaste
+view.onpaste=e=>{let prev=save;save=()=>{};try{prevPaste(e)}finally{save=prev;save()}}
+function result(){
+ let r=attainment();r.selected=selected;r.individual={};r.passes={}
+ let qs=[...active(2),...active(3)]
+ for(let i of students()){
+ let vals=r.co.map(c=>c.max?100*qs.filter(x=>x.co===c.name).reduce((s,q)=>s+Number(val(q.k+(i+28))),0)/c.max:null)
+ r.individual[i]=vals.map(v=>v===null?null:+v.toFixed(2));r.passes[i]=vals.map((v,j)=>v!==null&&v>=r.co[j].cut)
+ }
+ return r
+}
+const fmt=v=>v==null?'—':v.toFixed(2),mean=vs=>vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null,finite=xs=>xs.filter(Number.isFinite)
+function picker(){return '<select id="pick" onchange="selected=+this.value;render()">'+students().map(i=>'<option value="'+i+'" '+(selected===i?'selected':'')+'>'+who(i)+'</option>').join('')+'</select>'}
+function dashboard(){
+ const view=figureSink?document.createElement("div"):document.getElementById("view")
+ let r=result(),ids=students(),co=r.co,po=r.po,ct=co.map(c=>c.name),scores=(e,a)=>finite(ids.map(i=>total(e,i,a))),terms=finite(ids.map(i=>val('4.L'+(28+i)))),met=co.filter(c=>c.score!=null&&c.goal!==''&&c.score+1e-10>=c.goal/100).length
+ if(!ids.length||!co.length){view.innerHTML+='<p>Set up your course and students first.</p>';return}
+ if(!ids.includes(selected))selected=ids[0]
+ const max=(e,a)=>active(e).filter(q=>q.a===a).reduce((s,q)=>s+q.cap,0)
+ view.innerHTML+='<p>'+esc(val('1.B4'))+' · '+r.n+' students · '+met+' of '+co.length+' CO targets met</p>'+(r.pending?'<div class="alert">Provisional · missing marks count as zero for attainment. Averages use complete scores.</div>':'')+'<div class="metrics">'+[['Students',r.n],['CAT 1 mean / '+max(2,true),fmt(mean(scores(2,true)))],['CAT 2 mean / '+max(3,true),fmt(mean(scores(3,true)))],['Term mean / 100',fmt(mean(terms))]].map(([k,v])=>'<div class="tile"><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div class="line"><strong>'+ (page==8?'Performance overview':'Assessment analytics')+'</strong>'+(page==8?'<button onclick="go(9)">All 12 charts →</button>':picker())+'</div><div class="panels" id="plots"></div>'
+ function plot(title,sub,options){
+ if(figureSink)return figureSink(title,sub,options)
+ const card=document.createElement('article');$('plots').append(card)
+ card.innerHTML='<div class="line"><h2>'+title+'</h2><button title="Download chart">PNG</button></div><small>'+sub+'</small><div class="plot"></div>'
+ const ch=echarts.init(card.lastElementChild);plots.push(ch)
+ ch.setOption({animation:false,color:['#008779','#4269b2','#d88b28'],textStyle:{fontFamily:'Segoe UI'},tooltip:{trigger:'item',renderMode:'richText',confine:true,valueFormatter:v=>typeof v==='number'?+v.toFixed(3):v},grid:{top:40,bottom:38,left:45,right:18},...options})
+ card.querySelector('button').onclick=()=>{let a=document.createElement('a');a.download=title+'.png';a.href=ch.getDataURL({backgroundColor:'white',pixelRatio:2});a.click()}
+ }
+ function bars(title,sub,cats,sets,limit=100){
+ plot(title,sub,{legend:{top:5},xAxis:{type:'category',data:cats,axisLabel:{hideOverlap:true}},yAxis:{type:'value',max:limit},series:sets.map(([name,data,type='bar'])=>({name,type,data,barMaxWidth:34,itemStyle:{borderRadius:[4,4,0,0]},label:{show:cats.length<9&&sets.length===1,position:'top',formatter:x=>fmt(x.value)}}))})}
+ bars('CO attainment','Percentage of students meeting proficiency',ct,[['Attainment',co.map(c=>c.score===null?null:c.score*100)],['Target',co.map(c=>c.goal),'line']])
+ plot('Programme outcomes','PO1–PO12 · normalised to 3',{radar:{radius:'70%',indicator:po.slice(0,12).map(c=>({name:c.name,max:3})),axisName:{color:'#335469'}},series:[{type:'radar',data:[{value:po.slice(0,12).map(c=>c.score),name:'PO score',areaStyle:{opacity:.25}}]}]})
+ let bins=['0–39','40–49','50–59','60–69','70–79','80–89','90–100']
+ bars('Term distribution','Students by score band',bins,[['Students',bins.map((_,j)=>terms.filter(t=>Math.min(6,Math.max(0,Math.floor(t/10)-3))===j).length)]],undefined===0?0:'dataMax')
+ function heat(title,sub,x,y,data,m){plot(title,sub,{grid:{top:15,bottom:62,left:48,right:16},xAxis:{type:'category',data:x,axisLabel:{rotate:x.length>9?45:0,interval:0,fontSize:10}},yAxis:{type:'category',data:y},visualMap:{min:0,max:m,show:false,inRange:{color:['#edf3f7','#90d3c9','#047369']}},series:[{type:'heatmap',data,label:{show:y.length<=8},itemStyle:{borderColor:'white',borderWidth:1}}]})}
+ heat('CO–PO mapping','0 unmapped · 1 low · 2 medium · 3 strong',po.map(p=>p.name),ct,co.flatMap((c,j)=>po.map((p,i)=>[i,j,({S:3,M:2,L:1})[val('1.'+col(i+7)+c.r)]||0])),3)
+ if(page===8){
+ view.insertAdjacentHTML('beforeend','<h2>Below target</h2>'+grid(['Outcome','Attainment','Target','Gap'],co.filter(c=>c.score!=null&&c.goal!==''&&c.score<c.goal/100-1e-10).map(c=>[c.name,fmt(c.score*100)+'%',c.goal+'%',fmt(c.goal-c.score*100)+' pp']))+'<h2>Internal proficiency review</h2>'+grid(['Student','Below proficiency'],ids.filter(i=>r.passes[i].includes(false)).map(i=>[who(i),ct.filter((_,j)=>!r.passes[i][j]).join(', ')])));return
+ }
+ bars('Specific outcomes','Normalised to 3',['PSO1','PSO2'],[['Score',po.slice(12).map(p=>p.score)]],3)
+ bars('CAT comparison','Class averages in marks',['CAT 1','CAT 2'],[['Test',[2,3].map(e=>mean(scores(e,true)))],['Assignment',[2,3].map(e=>mean(scores(e,false)))]],Math.max(...[2,3].flatMap(e=>[max(e,true),max(e,false)])))
+ let q=[2,3].flatMap(e=>active(e).filter(x=>x.a).map(x=>[e-1+' · '+x.name,100*mean(finite(ids.map(i=>val(x.k+(28+i)))))/x.max]))
+ bars('Question scores','CAT number · question. Includes unattempted zeroes.',q.map(x=>x[0]),[['Mean %',q.map(x=>x[1])]])
+ bars('Internal and term','Percentage meeting each threshold',ct,[['Internal',co.map(c=>100*c.inside/r.n)],['Term',co.map(c=>100*c.outside/r.n)]])
+ bars('Student progress','Selected student · assessment percentages',['CAT 1','CAT 2','Term'],[['Score',[...[2,3].map(e=>Number(total(e,selected,true))*100/max(e,true)),val('4.L'+(28+selected))],'line']])
+ plot('Target achievement','Course outcomes by status',{legend:{bottom:0},series:[{type:'pie',radius:['42%','68%'],data:[{name:'Met',value:met},{name:'Below / pending',value:co.length-met}],label:{formatter:'{c}'}}]})
+ plot('Assignment spread','Minimum, quartiles, median and maximum',{xAxis:{type:'category',data:['Assignment 1','Assignment 2']},yAxis:{type:'value',scale:true},series:[{type:'boxplot',data:[2,3].map(e=>{let s=scores(e,false).sort((a,b)=>a-b);return [0,.25,.5,.75,1].map(f=>s[Math.round(f*(s.length-1))])})}]})
+ heat('Student outcomes','Internal % · row numbers follow the student register',ct,ids.map(i=>String(i+1)),ids.flatMap((i,j)=>r.individual[i].map((x,k)=>[k,j,x])),100)
+}
+window.onresize=()=>plots.forEach(p=>p.resize())
+let figureSink=null
+function chartEvidence(){
+ const prev=selected,old=page,figures=[]
+ figureSink=(title,sub,options)=>figures.push({title,sub,options})
+ try{page=9;dashboard()}finally{page=old;selected=prev;figureSink=null}
+ return figures
+}
+async function nbaReport(){
+ if(!students().length||!cos().length)return notify('Add students and course outcomes first.')
+ const figures=chartEvidence(),r=result(),data={...d},name=course
+ if(figures.length!==12)throw Error('Expected twelve figures')
+ notify('Preparing the full course report…')
+ 
+ const detailed=await sectionPDF(null,true)
+ const {PDFDocument,StandardFonts,rgb}=PDFLib,doc=await PDFDocument.create()
+ const normal=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold)
+ const color=h=>rgb(...h.match(/../g).map(v=>parseInt(v,16)/255))
+ const ink='123247',teal='007668',muted='496476',pale='EDF5F5',line='D7E5E7',orange='A5481D'
+ const clean=s=>String(s??'').replace(/[^\x20-\x7e\xa0-\xff]/g,' ')
+ const stamp=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})
+ let pg
+ function text(s,x,y,size=10,c=ink,b=false,width=530){
+  const f=b?bold:normal;s=clean(s);while(f.widthOfTextAtSize(s,size)>width&&size>7)size-=.25
+  pg.drawText(s,{x,y:842-y,size,font:f,color:color(c)})
+ }
+ function box(x,y,w,h,c){pg.drawRectangle({x,y:842-y-h,width:w,height:h,color:color(c)})}
+ function paragraph(s,y,width=500){
+  let str=''
+  for(let word of clean(s).split(' ')){
+   if(normal.widthOfTextAtSize(str+word,10)>width){text(str,41,y,10,muted);str='';y+=14}
+   str+=word+' '
+  }
+  text(str,41,y,10,muted)
+ }
+ function sheet(label,title){
+  pg=doc.addPage([595,842]);box(36,28,523,4,teal)
+  text('NBA DOCUMENTATION     /     '+label,37,54,9,teal,true,365)
+  text(data['1.B3']+'   /   '+data['1.B2']+' BATCH',408,54,9,ink,true,150)
+  text(title,36,92,23,ink,true,520)
+ }
+ const below=r.co.filter(c=>c.score!=null&&c.goal!==''&&c.score+1e-10<c.goal/100)
+ const met=r.co.filter(c=>c.score!=null&&c.goal!==''&&c.score+1e-10>=c.goal/100)
+ const selectedRow=r.selected+1
+ doc.setTitle(name+' | Course assessment and attainment');doc.setAuthor('Markbook')
+ sheet('COURSE EVIDENCE','Course assessment and attainment')
+ box(36,119,523,111,ink)
+ text(data['1.B4'],52,151,16,'FFFFFF',true,488)
+ text('Semester '+data['1.B6']+'   /   '+data['1.B2']+' entry cohort   /   '+data['1.B3'],52,179,11,'D1EDEA')
+ text('Faculty  '+(data['1.B7']||'____________________'),52,207,10,'FFFFFF',false,480)
+ ;[[r.n,'Students'],[r.co.length,'Course outcomes'],[met.length+' of '+r.co.length,'Targets met']].forEach(([value,label],i)=>{
+  const x=36+177*i;box(x,248,169,76,pale);text(value,x+14,282,22,teal,true);text(label,x+14,306,10,ink)
+ })
+ text('Findings',37,363,15,ink,true)
+ text('Below target   /   '+(below.map(c=>c.name).join(', ')||'None identified'),40,390,12,orange,true)
+ paragraph(below.length?below.map(c=>c.name+' achieved '+(100*c.score).toFixed(2)+'% against '+c.goal+'%.').join(' '):'Review individual outcomes and target availability in the attainment tables.',413)
+ text('Calculation basis',37,478,15,ink,true)
+ paragraph('For each CO, the proportion of students reaching proficiency is calculated separately for internal assessments and the term examination. The combined result weights these rates at 40% and 60%, respectively.',502)
+ paragraph('PO and PSO scores equal three times the weighted mean of mapped CO attainment. Strong, medium and low links carry weights of 3, 2 and 1. Unmapped outcomes are displayed as zero.',551)
+ text('Evidence index',37,615,15,ink,true)
+ ;[['02 - 04','Attainment, programme outcomes and mapping'],['05 - 08','Assessment distributions, question scores and individual performance'],['09 - '+(9+below.length),'Question evidence, corrective actions and faculty review'],[(10+below.length)+' onward','CAT 1, CAT 2, internal, external, CO and PO analysis']].forEach(([k,v],i)=>{text(k,41,642+i*25,10,teal,true);text(v,131,642+i*25,10)})
+ text(r.pending?'PROVISIONAL   /   Missing marks count as zero in attainment.':'Course record   /   Generated '+stamp,38,769,10,muted,true)
+ async function draw(i,num,y,height,note){
+  const f=figures[i],o=structuredOptions(f.options)
+  text('FIG. '+String(num).padStart(2,'0'),38,y,9,teal,true)
+  text(f.title,96,y,14,ink,true)
+  const w=920,h=Math.round(height*w/510)
+  const div=document.createElement('div'),ch=echarts.init(div,null,{width:w,height:h,renderer:'canvas',devicePixelRatio:1})
+  const axis={fontSize:15,color:'#28475A'}
+  o.animation=false;o.color=['#007C71','#4067A3','#D18A2C'];o.textStyle={fontFamily:'Arial',fontSize:16}
+  if(o.legend)o.legend.textStyle={fontSize:16}
+  if(o.xAxis){
+   o.grid={left:65,right:30,top:48,bottom:48}
+   o.xAxis.axisLabel={...axis,interval:0};o.yAxis.axisLabel={...axis}
+   if(i===6){o.xAxis.axisLabel.rotate=56;o.xAxis.axisLabel.fontSize=13;o.grid.bottom=78}
+   if(i===3||i===11){
+    o.grid={left:65,right:15,top:16,bottom:i===3?68:40}
+    o.xAxis.axisLabel.rotate=i===3?38:0;o.yAxis.axisLabel.interval=0
+    o.series[0].label={show:true,fontSize:i===11?14:15,formatter:p=>p.data[2]==null?'-':String(p.data[2])}
+    o.yAxis.inverse=true;if(i===11)o.yAxis.axisLabel.fontSize=13
+   }
+   if(i===2)o.yAxis.max=Math.max(5,Math.ceil(Math.max(...o.series[0].data)/5)*5)
+   if(i===10){o.yAxis.scale=true;o.grid.left=75;o.series[0].itemStyle={borderWidth:3,borderColor:'#007668'}}
+   for(const s of o.series){
+    if(i===7)s.barGap='45%'
+    if(s.type==='bar'&&i!==6)s.label={show:true,position:'top',fontSize:i===7?13:15,color:'#153749',formatter:p=>p.value==null?'-':i===2?String(p.value):Number(p.value).toFixed(i===4?3:2)}
+    if(s.type==='line'&&i===8)s.label={show:true,position:'top',formatter:p=>Number(p.value).toFixed(2)+'%'}
+   }
+  }
+  if(o.radar){o.radar.radius='77%';o.radar.axisName.fontSize=15}
+  if(i===9){o.series[0].label={show:true,formatter:'{b}   {c}',fontSize:17};o.series[0].radius=['39%','65%']}
+  ch.setOption(o)
+  const png=ch.getDataURL({pixelRatio:2,backgroundColor:'#ffffff'});ch.dispose()
+  const im=await doc.embedPng(png);pg.drawImage(im,{x:42,y:842-y-12-height,width:510,height})
+  paragraph(note,y+height+32)
+ }
+ function structuredOptions(x){return JSON.parse(JSON.stringify(x))}
+ async function pair(label,title,a,b){
+  sheet(label,title);await draw(...[a[0],a[1],133,235,a[2]]);box(37,447,521,1,line);await draw(b[0],b[1],480,235,b[2])
+ }
+ await pair('01   /   COURSE OUTCOMES','Performance against targets',
+ [0,1,'Bars show combined attainment. The line marks the target for each CO. Decisions use unrounded percentages.'],
+ [9,2,'Each outcome counts once. Outcomes with missing targets or unavailable scores are grouped with those still below target.'])
+ await pair('02   /   ATTAINMENT','Internal and programme outcomes',
+ [7,3,'Percentage of enrolled students reaching each CO proficiency threshold. Term marks are assessed against the same thresholds.'],
+ [1,4,'PO1 to PO12 on a 0 to 3 scale. A zero for an unmapped outcome indicates no contribution from this course.'])
+ await pair('03   /   MAPPING','Programme-specific outcomes and links',
+ [4,5,'Programme-specific outcomes use the same weighted calculation as programme outcomes. The maximum score is 3.'],
+ [3,6,'CO to PO and PSO mapping. Each cell gives the link weight. 0 = unmapped, 1 = low, 2 = medium and 3 = strong.'])
+ await pair('04   /   ASSESSMENT','Assessment results and distribution',
+ [5,7,'Class mean marks by component. Only complete scores enter each mean. Compare tests and assignments against their own maxima.'],
+ [2,8,'Student counts by term mark out of 100. Each interval includes its lower boundary and stops before the next band.'])
+ await pair('05   /   ITEM ANALYSIS','Question performance and assignment spread',
+ [6,9,'Mean percentage of the question maximum. Labels begin with the CAT number. Unattempted alternatives recorded as zero can lower the mean.'],
+ [10,10,'Assignment marks. Five ranks use the nearest observed values at 0%, 25%, 50%, 75% and 100%. Repeated values can collapse the box to a line.'])
+ sheet('06   /   INDIVIDUAL EVIDENCE','Student progress')
+ await draw(8,11,146,290,'Register row '+selectedRow+' in the current roster. Each test is divided by its own maximum. The term examination is marked out of 100.')
+ text('Internal marks by course outcome',38,527,14,ink,true)
+ text('CO',43,558,10,teal,true);text('Score',141,558,10,teal,true);text('Proficiency',258,558,10,teal,true);text('Result',410,558,10,teal,true)
+ r.co.forEach((c,j)=>{let y=582+j*24;box(40,y-15,510,1,line);text(c.name,43,y);text((r.individual[r.selected][j]??'-')+'%',141,y);text((c.cut??'-')+'%',258,y);text(r.passes[r.selected][j]?'Met':'Review',410,y)})
+ sheet('07   /   COHORT EVIDENCE','Internal performance by student')
+ await draw(11,12,125,594,'Rows follow the student register. Cells show the percentage of available internal marks attained for each CO. Darker shading indicates a higher percentage.')
+ const cohort=students().filter(i=>data['1.C'+(14+i)])
+ for(const c of below){
+  const parts=[2,3].flatMap(e=>active(e).filter(q=>q.co===c.name).map(q=>({...q,e})))
+  const mark=(q,i)=>Number(data[q.k+(28+i)]||0)
+  const totalFor=i=>parts.reduce((s,q)=>s+mark(q,i),0)
+  const misses=cohort.filter(i=>totalFor(i)/c.max<c.cut/100)
+  const floor=c.max*c.cut/100
+  const near=misses.filter(i=>totalFor(i)+1>=floor-1e-9).length
+  const needed=Math.max(0,Math.ceil((c.goal*r.n/100-.6*c.outside)/.4-1e-9))
+  const avg=(ids,items)=>ids.length?ids.reduce((s,i)=>s+items.reduce((v,q)=>v+mark(q,i),0),0)/ids.length:0
+  const groups=[]
+  for(const q of parts){
+   const id='CAT '+(q.e-1)+(q.a?'':' assignment')
+   let g=q.type==='CHOICE'&&groups.find(x=>x.id===id&&x.choice)
+   if(!g){g={id,choice:q.type==='CHOICE',items:[],cap:0};groups.push(g)}
+   g.items.push(q);g.cap+=q.cap
+  }
+  for(const g of groups){
+   g.label=g.id+' '+g.items.map(q=>q.name).join(', ')
+   g.all=avg(cohort,g.items);g.low=avg(misses,g.items)
+  }
+  const sorted=[...groups].sort((a,b)=>a.all/a.cap-b.all/b.cap)
+  const weak=sorted[0],next=sorted[1],choice=groups.find(g=>g.choice)
+  if(!weak)continue
+  const focus=weak.label+(next&&!next.choice&&next.all/next.cap<.7?' and '+next.label:'')
+  sheet('08   /   QUESTION ANALYSIS',c.name+'   /   Evidence and corrective action')
+  const pc=x=>Number(x).toFixed(2)+'%'
+  const rate=x=>pc(100*x/r.n)
+  ;[[pc(100*c.score),'Attainment'],[c.goal+'%','Target'],[(c.goal-100*c.score).toFixed(2)+' pp','Shortfall']].forEach(([v,label],j)=>{
+   let x=36+j*177;box(x,112,169,58,pale);text(v,x+12,138,16,j===2?orange:teal,true);text(label,x+12,157,9)
+  })
+  paragraph('Internal: '+c.inside+' of '+r.n+' ('+rate(c.inside)+') reached '+Number(floor.toFixed(3))+' / '+c.max+' marks. Term: '+c.outside+' of '+r.n+' ('+rate(c.outside)+') reached '+c.cut+'%. The combined rate uses 40% internal and 60% term attainment.',195)
+  text('Question evidence',39,243,14,ink,true)
+  const cols=[42,240,306,388,469]
+  ;['Assessment and item','Max','Mean','Mean %','Group mean'].forEach((v,j)=>text(v,cols[j],266,9,teal,true))
+  const shown=groups.length>6?sorted.slice(0,6):groups
+  shown.forEach((g,i)=>{
+   let y=287+i*20
+   if(i%2===0)box(37,y-13,519,19,pale)
+   ;[g.label,g.cap,g.all.toFixed(2),pc(100*g.all/g.cap),misses.length?g.low.toFixed(2):'-'].forEach((v,j)=>text(v,cols[j],y,9,g===weak?orange:ink,g===weak,j===0?192:75))
+  })
+  paragraph('Group mean = mean marks for the '+misses.length+' students below internal proficiency. '+(choice?'Choice items are combined because a zero can indicate an unselected option.':'Mean % uses the item maximum. '+(groups.length>6?'Six lowest item rates shown.':'')),414)
+  text('Observations',39,466,14,ink,true)
+  const weakest=weak.label+' had the lowest class mean relative to its maximum ('+pc(weak.all/weak.cap*100)+'). '
+  const detail=choice?'The choice block averaged '+choice.all.toFixed(2)+' / '+choice.cap+' overall and '+choice.low.toFixed(2)+' / '+choice.cap+' in the below-proficiency group.':cohort.filter(i=>mark(weak.items[0],i)<=weak.cap/2).length+' students earned at most half marks on that item.'
+  paragraph(weakest+detail+' '+near+' students fell within one mark of the internal threshold.',489)
+  paragraph(c.outside/r.n<c.goal/100?'Both components were below the class target. The term exam provides only a total mark, so specific term topics cannot be identified.':'The term rate exceeded or met the target. The lower internal rate pulled the combined result below target.',554)
+  text('Proposed corrective action',39,612,14,ink,true)
+  const action=choice?'Review '+weak.label+' scripts against the rubric. Model a full-credit response, then give a parallel compulsory item and a timed choice exercise. Check whether zeroes reflect omitted or unsuccessful attempts.':weak===groups[0]?'Review scripts for '+focus+'. Group errors by missing steps, model one full-credit answer for each pattern and assign two parallel short questions with immediate feedback.':'Use '+weak.label+' for a rubric-based error review. Compare partial and full-credit responses, then have students correct their own answers and complete a timed parallel item.'
+  paragraph('Course faculty: '+action,635)
+  paragraph('Within two weeks, reassess the group using the same blueprint and record the new proficiency count separately. '+(needed<=r.n?'At the current term rate, '+needed+' of '+r.n+' internal passes would meet the target ('+Math.max(0,needed-c.inside)+' more than observed).':'Internal gains alone cannot close the gap at the current term rate.'),703)
+  text('Evidence to retain: marked scripts, intervention log and follow-up score sheet.',40,772,9,teal,true)
+ }
+
+ sheet('09   /   REVIEW','Faculty review and follow-up')
+ text('Outcomes requiring review',38,139,14,ink,true)
+ below.forEach((c,i)=>{let y=172+i*24;text(c.name,41,y,11,teal,true);text('Gap of '+(Number(c.goal)-100*c.score).toFixed(2)+' percentage points',106,y,10,ink)})
+ if(!below.length)text('No measured outcome below target.',40,170)
+ paragraph('Review the item-level findings against the question papers and marked scripts before attributing causes. Record approved actions and follow-up results below. Proposed activities are not evidence of completion.',380)
+ ;['Faculty observations and possible causes','Planned action, owner and due date','Follow-up evidence and review date'].forEach((s,i)=>{text(s,40,451+i*86,11,ink,true);box(40,476+i*86,510,1,line);box(40,502+i*86,510,1,line)})
+ ;['Course faculty','Reviewer','Date'].forEach((s,i)=>{box(40+178*i,740,152,1,muted);text(s,40+178*i,758,10,muted)})
+ const analyses=await PDFDocument.load(await detailed.arrayBuffer())
+ for(const p of await doc.copyPages(analyses,analyses.getPageIndices()))doc.addPage(p)
+ doc.getPages().forEach((p,i)=>{pg=p;box(0,791,595,51,'FFFFFF');box(36,794,523,1,line);text('CONFIDENTIAL    /    '+name+'    /    '+stamp,37,816,8,muted,true);text((i+1)+'  /  '+doc.getPageCount(),508,816,9,teal,true)})
+ file(new Blob([await doc.save()],{type:'application/pdf'}),name+'-NBA-Course-Report.pdf');notify('Full report ready')
+}
+
+const openButton='<label class="openBook">Open Excel workbook<input type="file" accept=".xlsx" onchange="readBook(this.files[0]);this.value=String()"></label>'
+let archive,locations,opened=false
+function welcome(){
+ document.querySelector('header').innerHTML='<b>Markbook &nbsp; / &nbsp; Academic assessment</b>'
+ document.querySelector('nav').innerHTML='<b>◆ Markbook</b><small>PRIVATE WORKSPACE</small>'
+ view.innerHTML='<article style="margin:7vh auto;max-width:820px;padding:6%"><small>OUTCOME-BASED EDUCATION</small><h1 style="font-size:36px">From Excel to assessment reports</h1><p>Open your five-sheet CO–PO workbook. Explore CAT 1, CAT 2, internal and terminal results, then download a complete report or an individual analysis.</p>'+openButton+'<p id="status" role="status"></p><hr><h2>Private to this tab</h2><p>The workbook stays on this device. No login or upload is required. Download your edited Excel copy before closing the tab.</p><small>Expected sheets: COURSE_DATA, CAT_1, CAT_2, T &amp; CONS, CO_ATT.</small></article>'
+}
+function xml(z,path){
+ const doc=new DOMParser().parseFromString(fflate.strFromU8(z[path]),'application/xml')
+ if(doc.querySelector('parsererror'))throw Error('Invalid Excel XML')
+ return doc
+}
+const els=(x,k)=>Array.from(x.getElementsByTagNameNS('*',k))
+async function readBook(f){
+ if(!f||dirty&&!confirm('Discard unsaved edits and open this workbook?'))return
+ try{
+ if(f.size>12000000)throw Error('Maximum size is 12 MB.')
+ let size=0
+ const z=fflate.unzipSync(new Uint8Array(await f.arrayBuffer()),{filter:e=>{size+=e.originalSize;if(size>50000000)throw Error('Unpacked workbook is too large.');return true}})
+ if(!z['xl/workbook.xml'])throw Error('Choose an unencrypted .xlsx file.')
+ const wb=xml(z,'xl/workbook.xml'),rels=els(xml(z,'xl/_rels/workbook.xml.rels'),'Relationship')
+ const paths=['COURSE_DATA','CAT_1','CAT_2','T & CONS','CO_ATT'].map(name=>{
+  let s=els(wb,'sheet').find(x=>x.getAttribute('name')===name)
+  if(!s)throw Error('Missing sheet: '+name)
+  const t=rels.find(x=>x.getAttribute('Id')===s.getAttribute('r:id')).getAttribute('Target')
+  return t.startsWith('/')?t.slice(1):'xl/'+t
+ })
+ const texts=x=>els(x,'t').map(n=>n.textContent).join('')
+ const strings=z['xl/sharedStrings.xml']?els(xml(z,'xl/sharedStrings.xml'),'si').map(texts):[]
+ const input={},cells={}
+ paths.slice(0,4).forEach((path,i)=>{
+  for(const cell of els(xml(z,path),'c')){
+   let t=cell.getAttribute('t'),v=els(cell,'v')[0]?.textContent
+   if(t==='inlineStr')v=texts(cell)
+   if(v==null||v==='')continue
+   cells[(i+1)+'.'+cell.getAttribute('r')]=t==='s'?strings[+v]:!t||t==='n'?Number(v):v
+  }
+ })
+ for(let i=0;i<4;i++){
+  const ranges=[[['B',2,7],['DEFHIJKLMNOPQRSTU',3,10],['BC',14,88]],[['B',3,4],['EFGH',3,18],['KLMN',3,8],['DEFGHIJKLMNOPQRST',28,102],[['V','W','X','Y','Z','AA'],28,102]],null,[['L',28,102],[['U','V','W','X','Y','Z','AA','AB'],28,102]]]
+  for(const [letters,lo,hi] of ranges[i===2?1:i])for(const c of letters)for(let j=lo;j<=hi;j++){
+   const k=(i+1)+'.'+c+j
+   if(cells[k]===undefined)continue
+   let v=cells[k]
+   if(i===0&&j>=14)v=String(v)
+   if((i===1||i===2)&&c==='B'&&j===4&&typeof v==='number')v=new Date((v-25569)*86400000).toISOString().slice(0,10)
+   input[k]=v
+  }
+ }
+ if(!Number.isInteger(+input['1.B5'])||+input['1.B5']<1||+input['1.B5']>8)throw Error('Expected a configured course with 1–8 COs.')
+ const ids=seq(75).map(i=>input['1.B'+(i+14)]).filter(Boolean)
+ if(!ids.length||new Set(ids).size!==ids.length)throw Error('Check for missing or duplicate registration numbers.')
+ for(const [k,v] of Object.entries(input)){
+  if(/^[23]\.([EFGHIJKLMNOPQRSTVWXYZ]|AA)\d+$/.test(k)&&parseInt(k.match(/\d+$/)[0])>=28&&(!Number.isFinite(v)||v<0))throw Error('Invalid mark at '+k)
+  if(/^4\.L/.test(k)&&(!Number.isFinite(v)||v<0||v>100))throw Error('Invalid terminal mark at '+k)
+ }
+ archive=z;locations=paths;replaceData(input);last=JSON.stringify(input);course=String(input['1.B3']||'Course');selected=students()[0];undoStack=[];redoStack=[];dirty=0;opened=true
+ document.querySelector('header').innerHTML='<b id="title"></b><small id="saved">Private session</small>'+openButton+'<button onclick="nbaReport()">Full PDF</button><button onclick="download()">Save Excel</button>'
+ go(8)
+ }catch(e){notify(e.message);if($('status'))$('status').textContent=e.message}
+}
+save=function(history=true){
+ const now=JSON.stringify(d);if(now===last)return
+ if(history){undoStack.push(last);if(undoStack.length>25)undoStack.shift();redoStack=[]}
+ last=now;dirty=1;$('saved').textContent='Edited · download to keep'
+}
+download=function(){
+ let z={...archive},ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+ const serialize=x=>fflate.strToU8(new XMLSerializer().serializeToString(x))
+ locations.forEach((path,i)=>{
+  const doc=xml(z,path),refs=new Map(els(doc,'c').map(c=>[c.getAttribute('r'),c]))
+  for(const cell of refs.values())if(els(cell,'f').length)els(cell,'v').forEach(x=>x.remove())
+  for(const [key,raw] of Object.entries(d)){
+   if(!key.startsWith((i+1)+'.'))continue
+   const ref=key.slice(2);let cell=refs.get(ref)
+   if(!cell){
+    const row=els(doc,'row').find(n=>n.getAttribute('r')===ref.match(/\d+$/)[0])
+    if(!row)continue
+    cell=doc.createElementNS(ns,'c');cell.setAttribute('r',ref)
+    const ord=x=>x.replace(/\d/g,'').padStart(2,' ')
+    row.insertBefore(cell,els(row,'c').find(c=>ord(c.getAttribute('r'))>ord(ref))||null)
+   }
+   if(els(cell,'f').length)continue
+   cell.replaceChildren();cell.removeAttribute('t')
+   if(raw==='')continue
+   let v=/^[23]\.B4$/.test(key)&&Number.isFinite(Date.parse(raw))?Date.parse(raw)/86400000+25569:raw
+   if(typeof v==='number'){let n=doc.createElementNS(ns,'v');n.textContent=v;cell.append(n)}
+   else{cell.setAttribute('t','inlineStr');let n=doc.createElementNS(ns,'is'),t=doc.createElementNS(ns,'t');t.textContent=v;n.append(t);cell.append(n)}
+  }
+  z[path]=serialize(doc)
+ })
+ const wb=xml(z,'xl/workbook.xml');els(wb,'calcPr').forEach(c=>{c.setAttribute('fullCalcOnLoad','1');c.setAttribute('calcMode','auto')});z['xl/workbook.xml']=serialize(wb)
+ file(new Blob([fflate.zipSync(z)]),course+'-edited.xlsx');dirty=0;$('saved').textContent='Excel download requested'
+}
+welcome()
+
+function reportsPage(){
+ view.innerHTML+='<article><h2>Complete assessment record</h2><p>Includes the selected student, all charts, analysis registers and corrective action pages. Keep reports private.</p>'+picker()+'<button class="on" onclick="nbaReport()">Full NBA PDF</button><button onclick="sectionPDF(null)">All analyses PDF</button></article><article><h2>Individual analyses</h2>'+analysisNames.map((n,i)=>'<button onclick="sectionPDF('+i+')">'+n+' PDF</button>').join('')+'</article>'
+}
+
+</script>
