@@ -796,47 +796,25 @@ let isDemo=false
 const homePanel=document.createElement('div')
 homePanel.id='homePanel'
 document.body.append(homePanel)
-function demoData(){
- const x={'1.B2':'2024','1.B3':'22MT420','1.B4':'Microcontroller Based System Design','1.B6':'IV','1.B7':'Demo faculty','2.B3':'Demo faculty','3.B3':'Demo faculty','2.B4':'2026-02-16','3.B4':'2026-04-08'}
- let seed=420
- const random=()=>((seed=seed*16807%2147483647)/2147483647)
- for(let j=0;j<6;j++){
-  x['1.D'+(j+3)]=j%3===0?'A':'B';x['1.E'+(j+3)]=70
-  for(let k of [0,1,2,3,4,12,13])x['1.'+col(k+7)+(j+3)]=['S','M','L','-'][(j+k*2)%4]
- }
- x['1.B5']=6
- for(const e of [2,3]){
-  for(let i of [...seq(13),16]){
-   const a=i<16,co=i<4?1:i===4||i>=7&&i<11?2:3
-   const row=[a?(i<7?'A'+(i+1):'B'+(i-6)):'B1','CO'+(co+3*(e-2)),i===16?40:i<4?3:i<7?6:i<11?9:12,i>=7&&i<13?'CHOICE':'COMPULSORY']
-   row.forEach((v,k)=>x[e+'.'+(a?'EFGH':'KLMN')[k]+(a?i+3:3)]=v)
-  }
- }
- for(let i=0;i<66;i++){
-  const id=String(i+1).padStart(3,'0'),r=i+28,ability=.51+random()*.48
-  x['1.B'+(14+i)]='DEMO'+id;x['1.C'+(14+i)]='Sample student '+id
-  const score=(m,adj=0)=>Math.max(0,Math.min(m,Math.round(m*(ability+adj+.34*(random()-.5)))))
-  for(let e of [2,3]){
-   x[e+'.D'+r]='Attended'
-   ;[3,3,3,3,6,6,6].forEach((m,j)=>x[e+'.'+col(j+4)+r]=score(m,(e===3?-.045:.03)+(j===4?-.12:0)))
-   for(let k of [11,13,15]){
-    const a=random()>.5?1:0
-    for(let j=0;j<2;j++)x[e+'.'+col(k+j)+r]=a===j?score(k===15?12:9,.04):0
-   }
-   x[e+'.V'+r]=score(40,.17)
-  }
-  x['4.L'+r]=score(100,.09)
- }
- return x
-}
-async function startDemo(dest=8){
- await readBook(new File([decodeBytes(blankWorkbook)],'Demo.xlsx'),true,null,demoData(),true)
- if(isDemo&&page!==dest)go(dest)
+const classData={"n": 66, "means": [42.515151515151516, 39.92424242424242, 38.303030303030305, 39.71212121212121, 79.3439393939394], "co": [{"name": "CO1", "goal": 70.0, "inside": 0.5, "outside": 0.6363636363636364, "score": 0.5818181818181818}, {"name": "CO2", "goal": 70.0, "inside": 0.5, "outside": 0.9393939393939394, "score": 0.7636363636363637}, {"name": "CO3", "goal": 70.0, "inside": 0.9696969696969697, "outside": 0.9393939393939394, "score": 0.9515151515151515}, {"name": "CO4", "goal": 70.0, "inside": 0.5757575757575758, "outside": 0.6363636363636364, "score": 0.6121212121212121}, {"name": "CO5", "goal": 70.0, "inside": 0.3333333333333333, "outside": 0.9393939393939394, "score": 0.6969696969696969}, {"name": "CO6", "goal": 70.0, "inside": 0.9696969696969697, "outside": 0.9393939393939394, "score": 0.9515151515151515}], "po": [2.278787878787879, 2.278787878787879, 2.278787878787879, 2.376363636363637, 2.6, 2.8545454545454545, 0, 0, 0, 2.8545454545454545, 2.8545454545454545, 2.6, 2.278787878787879, 2.278787878787879]}
+function startDemo(dest=0){
+ home()
+ const target=$('classResults')
+ if(!target)return
+ const figures=classData,marks=figures.means,cs=figures.co,po=figures.po
+ const rows=['CAT 1','Assignment 1','CAT 2','Assignment 2','Terminal examination']
+ const pct=x=>(x*100).toFixed(2)+'%'
+ target.innerHTML='<h2>22MT420 · Class results</h2><p>2024 batch · 66 students · Original workbook averages and attainment only.</p><article id="averages"><h2>Assessment averages</h2>'+rows.map((name,i)=>{
+  const m=[60,40,60,40,100][i]
+  return '<div style="margin:17px 0"><div class="line" style="margin-bottom:6px"><b>'+name+'</b><strong>'+marks[i].toFixed(2)+' / '+m+'</strong></div><div style="height:9px;background:#e6eef0;border-radius:6px"><div style="border-radius:6px;background:#007869;height:100%;width:'+100*marks[i]/m+'%"></div></div></div>'
+ }).join('')+'</article><article id="coResults"><h2>Course attainment</h2><p>Internal attainment contributes 40% and terminal attainment contributes 60%. Three of six outcomes reached the 70% target.</p>'+grid(['CO','Internal','Terminal','Total','Target','Status'],cs.map(c=>[c.name,pct(c.inside),pct(c.outside),pct(c.score),c.goal+'%',c.score*100>=c.goal?'<strong>Met</strong>':'<b class="bad">Below</b>']))+'</article><article id="poResults"><h2>PO and PSO attainment</h2><p>Normalised scores out of 3. Unmapped outcomes receive zero.</p><div style="overflow:auto"><div id="programPlot" style="min-width:690px;height:320px"></div></div></article><button class="on" onclick="home()">Back to home</button>'
+ plots.push(makeChart($('programPlot'),{grid:{left:32,right:20,top:35,bottom:45},xAxis:{type:'category',data:po.map((_,i)=>i<12?'PO'+(i+1):'PSO'+(i-11)),axisLabel:{interval:0}},yAxis:{type:'value',max:3},series:[{type:'bar',data:po.map(v=>+v.toFixed(3)),itemStyle:{color:'#007869'},label:{show:true,position:'top'}}]}))
+ ;[target,$('averages'),$('coResults'),$('poResults')][dest].scrollIntoView()
 }
 function home(){
  if(dirty&&!confirm('These edits could not be saved. Leave without downloading Excel?'))return
  plots.forEach(p=>p.dispose());plots=[]
- const backup={...d};replaceData(demoData());const r=attainment();replaceData(backup)
+ const r=classData
  let resume=false
  try{const lastView=JSON.parse(localStorage.getItem(recent));resume=!!(lastView&&readRecord(lastView.id))}catch{}
  const met=r.co.filter(c=>100*c.score>=c.goal).length
@@ -848,19 +826,19 @@ function home(){
  <h1>From marks to<br><em>attainment.</em></h1>
  <p>Enter student marks, track course and programme outcomes, and download Excel workbooks and NBA reports.</p>
  <div class="tools">${resume?'<button class="on" onclick="startSession(true)">Continue last course →</button>':''}<button class="${resume?'':'on'}" onclick="welcome()">Start a new course</button><button onclick="startDemo()">Explore 22MT420 →</button></div>
- <small>Course drafts save in this browser. Demo changes are temporary.</small></div>
- <div class="example"><div class="line"><span class="overline">22MT420 &nbsp; / &nbsp; 2024 BATCH</span><span class="exampleTag">Sample data</span></div>
+ <small>Course drafts save in this browser. Use Excel for backups.</small></div>
+ <div class="example"><div class="line"><span class="overline">22MT420 &nbsp; / &nbsp; 2024 BATCH</span><span class="exampleTag">Class results</span></div>
  <h2>Microcontroller Based System Design</h2>
  <div class="figures"><span><b>66</b>Students</span><span><b>6</b>Course outcomes</span><span><b>${met} / 6</b>Targets met</span></div>
  <div class="line"><strong>CO attainment</strong><small>– – &nbsp; 70% target</small></div>
- <div class="sampleGraph">${r.co.map(c=>'<div class="sampleCol"><div style="height:'+c.score*100+'%;background:'+(c.score>=.7?'#007766':'#bccfd6')+'"><b>'+Math.round(c.score*100)+'%</b></div><span>'+c.name+'</span></div>').join('')}</div>
- <button class="demoLink" onclick="startDemo()">Open interactive dashboard &nbsp; →</button></div></div>
- <div class="explore"><h2>Try the sample course</h2><p>Explore fictional student records without changing your own courses.</p>
- <div class="shortcuts">${[[3,'01','Enter marks','Edit question scores and see live totals.'],[16,'02','Review attainment','Compare both CATs and terminal results.'],[12,'03','Download reports','Preview the PDF and Excel workflow.']].map(([n,id,t,sub])=>'<button onclick="startDemo('+n+')"><span>'+id+' &nbsp; / &nbsp; 22MT420</span><b>'+t+' ↗</b><small>'+sub+'</small></button>').join('')}</div></div>`
+ <div class="sampleGraph">${r.co.map(c=>'<div class="sampleCol"><div style="height:'+c.score*100+'%;background:'+(c.score>=.7?'#007766':'#bccfd6')+'"><b>'+(c.score*100).toFixed(2)+'%</b></div><span>'+c.name+'</span></div>').join('')}</div>
+ <button class="demoLink" onclick="startDemo()">View class results &nbsp; →</button></div></div>
+ <div class="explore" id="classResults"><h2>Explore the 2024 batch</h2><p>View aggregate results from the original workbook. Individual records stay private.</p>
+ <div class="shortcuts">${[[1,'01','Class averages','Compare CAT, assignment and terminal marks.'],[2,'02','CO attainment','Review internal and external attainment.'],[3,'03','PO and PSO scores','Explore weighted outcomes on a 3-point scale.']].map(([n,id,t,sub])=>'<button onclick="startDemo('+n+')"><span>'+id+' &nbsp; / &nbsp; 22MT420</span><b>'+t+' ↗</b><small>'+sub+'</small></button>').join('')}</div></div>`
  window.scrollTo(0,0)
 }
-window.addEventListener('hashchange',()=>{if(location.hash==='#demo')startDemo();else home()})
-if(location.hash==='#demo')startDemo()
+window.addEventListener('hashchange',()=>{if(['#demo','#results'].includes(location.hash))startDemo();else home()})
+if(['#demo','#results'].includes(location.hash))startDemo()
 else startSession()
 
 function reportsPage(){
